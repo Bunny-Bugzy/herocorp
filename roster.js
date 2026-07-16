@@ -65,34 +65,370 @@
 };
 
 const STORAGE_KEY = "herocorp-mordheim-roster";
+const ROSTER_PROFILE_KEY = "herocorp-profile";
 const statusOptions = ["Disponible", "À terre", "Sonné", "Hors combat", "Blessé", "Mort"];
+const el = (id) => document.getElementById(id);
+const profile = JSON.parse(localStorage.getItem(ROSTER_PROFILE_KEY) || "{}");
+let activeEquipmentMemberId = null;
 
-const state = loadRoster() ?? {
+const state = normalizeRoster(loadRoster() ?? {
   budget: 500,
   warbandId: "lizardmen",
   members: [],
   validated: false
-};
-
-const profile = JSON.parse(localStorage.getItem("herocorp-profile") || "{}");
-const el = (id) => document.getElementById(id);
+});
 
 function loadRoster() {
   try { return JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch { return null; }
 }
 
+function normalizeRoster(roster) {
+  roster.members = (roster.members || []).map((member) => ({
+    group: member.group || (member.type === "Homme de main" ? "Groupe 1" : ""),
+    equipment: member.equipment || [],
+    skills: member.skills || [],
+    notes: member.notes || "",
+    status: member.status || "Disponible",
+    level: calcLevel(member.xp || 0),
+    ...member
+  }));
+  return roster;
+}
+
 function saveRoster() {
+  state.members.forEach((member) => {
+    member.level = calcLevel(member.xp || 0);
+  });
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
 
-async function syncRosterToSupabase() {
-  const syncLine = el("sync-line");
-  const client = window.heroCorpSupabase;
-  if (!client) {
-    if (syncLine) syncLine.textContent = "Supabase n'est pas encore configuré ou le script distant n'est pas chargé.";
+function selectedWarband() {
+  return WARBANDS[state.warbandId] || WARBANDS.lizardmen;
+}
+
+function spentTotal() {
+  return state.members.reduce((total, member) => total + member.cost + member.equipment.reduce((sum, item) => sum + item.cost, 0), 0);
+}
+
+function budgetLeft() {
+  return state.budget - spentTotal();
+}
+
+function calcLevel(xp) {
+  return Math.max(1, Math.floor(Number(xp || 0) / 5) + 1);
+}
+
+function countUnit(unitId) {
+  return state.members.filter((member) => member.unitId === unitId).length;
+}
+
+function canSpend(cost) {
+  return budgetLeft() >= cost;
+}
+
+function roleClass(member) {
+  if (member.skills?.includes("Chef")) return "role-leader";
+  if (member.type === "Héros") return "role-hero";
+  return "role-henchman";
+}
+
+function roleLabel(member) {
+  if (member.skills?.includes("Chef")) return "👑 Chef";
+  if (member.type === "Héros") return "⭐ Héros";
+  return "👥 Homme de main";
+}
+
+function addMember(unit) {
+  if (countUnit(unit.id) >= unit.max || !canSpend(unit.cost)) return;
+  const groupNumber = state.members.filter((member) => member.type === "Homme de main").length + 1;
+  state.members.push({
+    id: `${unit.id}-${Date.now()}-${Math.random().toString(16).slice(2)}`,
+    unitId: unit.id,
+    name: unit.name,
+    type: unit.type,
+    group: unit.type === "Homme de main" ? `Groupe ${groupNumber}` : "",
+    cost: unit.cost,
+    stats: unit.stats,
+    xp: unit.xp,
+    level: calcLevel(unit.xp),
+    skills: [...unit.skills],
+    equipment: [],
+    status: "Disponible",
+    notes: ""
+  });
+  saveRoster();
+  renderBuilder();
+}
+
+function removeMember(memberId) {
+  state.members = state.members.filter((member) => member.id !== memberId);
+  saveRoster();
+  renderAll();
+}
+
+function buyEquipmentFor(memberId, equipmentName) {
+  const member = state.members.find((item) => item.id === memberId);
+  const equipment = selectedWarband().equipment.find((item) => item.name === equipmentName);
+  if (!member || !equipment || !canSpend(equipment.cost)) return false;
+  member.equipment.push({ ...equipment });
+  saveRoster();
+  return true;
+}
+
+function buyEquipment() {
+  const memberId = el("member-select")?.value;
+  const equipmentName = el("equipment-select")?.value;
+  if (buyEquipmentFor(memberId, equipmentName)) renderBuilder();
+}
+
+function changeWarband(id) {
+  if (state.warbandId === id) return;
+  const hasRoster = state.members.length > 0;
+  if (hasRoster && !confirm("Changer de bande va vider la fiche actuelle. Continuer ?")) return;
+  state.warbandId = id;
+  state.members = [];
+  state.validated = false;
+  delete state.cloudWarbandId;
+  saveRoster();
+  renderBuilder();
+}
+
+function statsTable(stats) {
+  const keys = ["M", "CC", "CT", "F", "E", "PV", "I", "A", "Cd"];
+  return `<table class="mini-stats"><tbody><tr>${keys.map((key) => `<th>${key}</th>`).join("")}</tr><tr>${keys.map((key) => `<td>${stats[key]}</td>`).join("")}</tr></tbody></table>`;
+}
+
+function equipmentTags(member) {
+  return member.equipment.length
+    ? member.equipment.map((item) => `<span>${item.name}</span>`).join("")
+    : "<em>Aucun équipement</em>";
+}
+
+function renderProfile() {
+  if (!el("player-name")) return;
+  if (profile.name) {
+    el("player-name").value = profile.name;
+    el("player-email").value = profile.email || "";
+    el("session-line").textContent = `Connecté : ${profile.name}`;
+  } else {
+    el("session-line").textContent = "Connecte-toi pour retrouver tes bandes en ligne.";
+  }
+}
+
+function renderSavedRosters() {
+  const container = el("saved-rosters");
+  if (!container) return;
+  const hasRoster = state.members.length > 0;
+  container.innerHTML = hasRoster
+    ? `<a class="saved-roster-link" href="mordheim-ma-bande.html">📜 Bande en cours : ${selectedWarband().name} · ${state.members.length} membre(s)</a>`
+    : `<p class="empty-state small">📭 Aucune bande locale pour le moment.</p>`;
+}
+
+function renderBudget() {
+  if (!el("budget-total")) return;
+  el("budget-total").textContent = `${state.budget} PO`;
+  el("budget-spent").textContent = `${spentTotal()} PO`;
+  el("budget-left").textContent = `${budgetLeft()} PO`;
+  el("budget-left").classList.toggle("over-budget", budgetLeft() < 0);
+}
+
+function renderWarbands() {
+  const container = el("warband-options");
+  if (!container) return;
+  container.innerHTML = Object.entries(WARBANDS).map(([id, warband]) => `
+    <button class="warband-option ${state.warbandId === id ? "active" : ""}" type="button" data-warband="${id}">
+      <strong>${warband.name}</strong>
+      <span>${warband.note}</span>
+    </button>
+  `).join("");
+}
+
+function renderShop() {
+  const container = el("unit-shop");
+  if (!container) return;
+  container.innerHTML = selectedWarband().units.map((unit) => {
+    const owned = countUnit(unit.id);
+    const maxLabel = unit.max > 20 ? "Illimité" : `0-${unit.max}`;
+    const disabled = owned >= unit.max || !canSpend(unit.cost) ? "disabled" : "";
+    return `
+      <div class="shop-row">
+        <div>
+          <strong>${unit.name}</strong>
+          <span>${unit.type} · ${unit.cost} PO · Limite ${maxLabel} · Achetés ${owned}</span>
+        </div>
+        <button class="button secondary" type="button" data-unit="${unit.id}" ${disabled}>Acheter</button>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderEquipmentControls() {
+  const memberSelect = el("member-select");
+  const equipmentSelect = el("equipment-select");
+  if (!memberSelect || !equipmentSelect) return;
+  memberSelect.innerHTML = state.members.length
+    ? state.members.map((member) => `<option value="${member.id}">${member.name}</option>`).join("")
+    : `<option>Aucun membre</option>`;
+  equipmentSelect.innerHTML = selectedWarband().equipment.map((item) => `<option value="${item.name}">${item.name} - ${item.cost} PO</option>`).join("");
+  el("buy-equipment").disabled = state.members.length === 0;
+}
+
+function renderBuilderMembers() {
+  const container = el("member-list");
+  if (!container) return;
+  el("active-warband-label").textContent = `${selectedWarband().name} · ${state.members.length} membre(s) · ${state.validated ? "validée" : "brouillon"}`;
+  if (!state.members.length) {
+    container.innerHTML = `<p class="empty-state">Aucun membre acheté pour le moment.</p>`;
+    return;
+  }
+  container.innerHTML = state.members.map((member) => `
+    <article class="member-card ${roleClass(member)}">
+      <div class="member-main">
+        <div>
+          <input class="member-name" data-member-name="${member.id}" value="${member.name}" aria-label="Nom du membre" />
+          <p>${roleLabel(member)} · Niv. ${member.level} · XP ${member.xp} · Coût ${member.cost} PO</p>
+        </div>
+        <select data-status="${member.id}" aria-label="Statut en combat">
+          ${statusOptions.map((status) => `<option value="${status}" ${member.status === status ? "selected" : ""}>${status}</option>`).join("")}
+        </select>
+      </div>
+      <div class="equipment-tags">${equipmentTags(member)}</div>
+      <div class="member-actions">
+        <button class="button danger" type="button" data-remove="${member.id}">Retirer</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+function renderBuilder() {
+  renderProfile();
+  renderSavedRosters();
+  renderBudget();
+  renderWarbands();
+  renderShop();
+  renderEquipmentControls();
+  renderBuilderMembers();
+  bindDynamicActions();
+}
+
+function renderDetail() {
+  if (!document.body.classList.contains("band-page")) return;
+  const warband = selectedWarband();
+  el("detail-warband").textContent = warband.name;
+  el("detail-money").textContent = `${budgetLeft()} PO`;
+  el("detail-status").textContent = state.validated ? "Validée ✅" : "Brouillon";
+  el("detail-count").textContent = `${state.members.length} unité(s), ${spentTotal()} PO dépensés.`;
+
+  const table = el("quick-member-table");
+  const list = el("detail-member-list");
+  if (!state.members.length) {
+    table.innerHTML = `<tr><td colspan="7">Aucune unité. Commence par créer ta bande.</td></tr>`;
+    list.innerHTML = `<p class="empty-state">📭 Aucune fiche à afficher.</p>`;
     return;
   }
 
+  table.innerHTML = state.members.map((member) => `
+    <tr class="${roleClass(member)}">
+      <td>${member.name}</td>
+      <td>${roleLabel(member)}</td>
+      <td>${member.group || "-"}</td>
+      <td>${member.xp}</td>
+      <td>${member.level}</td>
+      <td>${member.status}</td>
+      <td>${member.equipment.length}</td>
+    </tr>
+  `).join("");
+
+  list.innerHTML = state.members.map((member) => `
+    <article class="member-card ${roleClass(member)}">
+      <div class="member-main">
+        <div>
+          <input class="member-name" data-member-name="${member.id}" value="${member.name}" aria-label="Nom du membre" />
+          <p>${roleLabel(member)} · Niveau ${member.level} · ${member.cost} PO</p>
+        </div>
+        <select data-status="${member.id}" aria-label="Statut en combat">
+          ${statusOptions.map((status) => `<option value="${status}" ${member.status === status ? "selected" : ""}>${status}</option>`).join("")}
+        </select>
+      </div>
+      ${statsTable(member.stats)}
+      <div class="member-meta detail-meta">
+        <label>XP <input type="number" min="0" data-xp="${member.id}" value="${member.xp}" /></label>
+        <label>Niveau auto <input type="number" min="1" value="${member.level}" readonly /></label>
+        ${member.type === "Homme de main" ? `<label>Groupe <input data-group="${member.id}" value="${member.group || ""}" /></label>` : ""}
+      </div>
+      <div class="equipment-tags">${equipmentTags(member)}</div>
+      <button class="button secondary" type="button" data-open-equipment="${member.id}">Acheter un équipement</button>
+      <textarea data-notes="${member.id}" placeholder="Notes, blessures, compétences à venir...">${member.notes || ""}</textarea>
+    </article>
+  `).join("");
+  bindDynamicActions();
+}
+
+function renderAll() {
+  if (document.body.classList.contains("roster-page")) renderBuilder();
+  if (document.body.classList.contains("band-page")) renderDetail();
+}
+
+function updateGroupMembers(group, patch, exceptId = null) {
+  state.members
+    .filter((member) => member.type === "Homme de main" && member.group === group && member.id !== exceptId)
+    .forEach((member) => Object.assign(member, patch, { level: calcLevel(patch.xp ?? member.xp) }));
+}
+
+function updateMember(memberId, patch) {
+  const member = state.members.find((item) => item.id === memberId);
+  if (!member) return;
+  if (patch.xp !== undefined) {
+    patch.xp = Number(patch.xp) || 0;
+    patch.level = calcLevel(patch.xp);
+    if (member.type === "Homme de main" && member.group) {
+      const applyToGroup = confirm(`Appliquer XP ${patch.xp} à tout le groupe "${member.group}" ?`);
+      if (applyToGroup) updateGroupMembers(member.group, { xp: patch.xp, level: patch.level }, member.id);
+    }
+  }
+  Object.assign(member, patch);
+  saveRoster();
+  renderAll();
+}
+
+function openEquipmentModal(memberId) {
+  activeEquipmentMemberId = memberId;
+  const member = state.members.find((item) => item.id === memberId);
+  if (!member) return;
+  el("equipment-target").textContent = `Pour : ${member.name} · Trésor restant ${budgetLeft()} PO`;
+  el("detail-equipment-select").innerHTML = selectedWarband().equipment
+    .map((item) => `<option value="${item.name}">${item.name} - ${item.cost} PO</option>`)
+    .join("");
+  el("equipment-modal").hidden = false;
+}
+
+function closeEquipmentModal() {
+  activeEquipmentMemberId = null;
+  if (el("equipment-modal")) el("equipment-modal").hidden = true;
+}
+
+function bindDynamicActions() {
+  document.querySelectorAll("[data-warband]").forEach((button) => button.onclick = () => changeWarband(button.dataset.warband));
+  document.querySelectorAll("[data-unit]").forEach((button) => button.onclick = () => {
+    const unit = selectedWarband().units.find((item) => item.id === button.dataset.unit);
+    addMember(unit);
+  });
+  document.querySelectorAll("[data-remove]").forEach((button) => button.onclick = () => removeMember(button.dataset.remove));
+  document.querySelectorAll("[data-member-name]").forEach((input) => input.onchange = () => updateMember(input.dataset.memberName, { name: input.value }));
+  document.querySelectorAll("[data-status]").forEach((select) => select.onchange = () => updateMember(select.dataset.status, { status: select.value }));
+  document.querySelectorAll("[data-xp]").forEach((input) => input.onchange = () => updateMember(input.dataset.xp, { xp: input.value }));
+  document.querySelectorAll("[data-group]").forEach((input) => input.onchange = () => updateMember(input.dataset.group, { group: input.value }));
+  document.querySelectorAll("[data-notes]").forEach((textarea) => textarea.onchange = () => updateMember(textarea.dataset.notes, { notes: textarea.value }));
+  document.querySelectorAll("[data-open-equipment]").forEach((button) => button.onclick = () => openEquipmentModal(button.dataset.openEquipment));
+}
+
+async function syncRosterToSupabase(lineId = "sync-line") {
+  const syncLine = el(lineId) || el("detail-sync-line");
+  const client = window.heroCorpSupabase;
+  if (!client) {
+    if (syncLine) syncLine.textContent = "Supabase n'est pas encore actif ici. Sauvegarde locale OK.";
+    return;
+  }
   const { data: userData, error: userError } = await client.auth.getUser();
   const user = userData?.user;
   if (userError || !user) {
@@ -123,13 +459,13 @@ async function syncRosterToSupabase() {
 
   const { error: deleteError } = await client.from("warband_members").delete().eq("warband_id", warbandId);
   if (deleteError) throw deleteError;
-
   if (state.members.length) {
     const memberRows = state.members.map((member) => ({
       warband_id: warbandId,
       unit_id: member.unitId,
       name: member.name,
       type: member.type,
+      group_name: member.group || "",
       cost: member.cost,
       stats: member.stats,
       xp: member.xp,
@@ -142,213 +478,22 @@ async function syncRosterToSupabase() {
     const { error: insertError } = await client.from("warband_members").insert(memberRows);
     if (insertError) throw insertError;
   }
-
-  if (syncLine) syncLine.textContent = "Bande sauvegardée en ligne.";
+  if (syncLine) syncLine.textContent = "Bande sauvegardée en ligne ✅";
 }
 
-async function syncRosterSafely() {
-  const syncLine = el("sync-line");
+async function syncRosterSafely(lineId) {
+  const syncLine = el(lineId) || el("sync-line") || el("detail-sync-line");
   try {
     if (syncLine) syncLine.textContent = "Sauvegarde en ligne en cours...";
-    await syncRosterToSupabase();
+    await syncRosterToSupabase(lineId);
   } catch (error) {
     if (syncLine) syncLine.textContent = `Sauvegarde en ligne impossible : ${error.message}`;
   }
 }
 
-function spentTotal() {
-  return state.members.reduce((total, member) => total + member.cost + member.equipment.reduce((sum, item) => sum + item.cost, 0), 0);
-}
-
-function budgetLeft() {
-  return state.budget - spentTotal();
-}
-
-function selectedWarband() {
-  return WARBANDS[state.warbandId];
-}
-
-function countUnit(unitId) {
-  return state.members.filter((member) => member.unitId === unitId).length;
-}
-
-function canSpend(cost) {
-  return budgetLeft() >= cost;
-}
-
-function addMember(unit) {
-  if (countUnit(unit.id) >= unit.max || !canSpend(unit.cost)) return;
-  state.members.push({
-    id: `${unit.id}-${Date.now()}-${Math.random().toString(16).slice(2)}`,
-    unitId: unit.id,
-    name: unit.name,
-    type: unit.type,
-    cost: unit.cost,
-    stats: unit.stats,
-    xp: unit.xp,
-    level: 1,
-    skills: [...unit.skills],
-    equipment: [],
-    status: "Disponible",
-    notes: ""
-  });
-  saveRoster();
-  render();
-}
-
-function removeMember(memberId) {
-  state.members = state.members.filter((member) => member.id !== memberId);
-  saveRoster();
-  render();
-}
-
-function buyEquipment() {
-  const memberId = el("member-select")?.value;
-  const equipmentName = el("equipment-select")?.value;
-  const member = state.members.find((item) => item.id === memberId);
-  const equipment = selectedWarband().equipment.find((item) => item.name === equipmentName);
-  if (!member || !equipment || !canSpend(equipment.cost)) return;
-  member.equipment.push({ ...equipment });
-  saveRoster();
-  render();
-}
-
-function changeWarband(id) {
-  if (state.warbandId === id) return;
-  const hasRoster = state.members.length > 0;
-  if (hasRoster && !confirm("Changer de bande va vider la fiche actuelle. Continuer ?")) return;
-  state.warbandId = id;
-  state.members = [];
-  state.validated = false;
-  saveRoster();
-  render();
-}
-
-function renderProfile() {
-  if (profile.name) {
-    el("player-name").value = profile.name;
-    el("player-email").value = profile.email || "";
-    el("session-line").textContent = `Connecté : ${profile.name}`;
-  }
-}
-
-function renderBudget() {
-  el("budget-total").textContent = `${state.budget} PO`;
-  el("budget-spent").textContent = `${spentTotal()} PO`;
-  el("budget-left").textContent = `${budgetLeft()} PO`;
-  el("budget-left").classList.toggle("over-budget", budgetLeft() < 0);
-}
-
-function renderWarbands() {
-  const container = el("warband-options");
-  container.innerHTML = Object.entries(WARBANDS).map(([id, warband]) => `
-    <button class="warband-option ${state.warbandId === id ? "active" : ""}" type="button" data-warband="${id}">
-      <strong>${warband.name}</strong>
-      <span>${warband.note}</span>
-    </button>
-  `).join("");
-}
-
-function renderShop() {
-  const container = el("unit-shop");
-  container.innerHTML = selectedWarband().units.map((unit) => {
-    const owned = countUnit(unit.id);
-    const maxLabel = unit.max > 20 ? "Illimité" : `0-${unit.max}`;
-    const disabled = owned >= unit.max || !canSpend(unit.cost) ? "disabled" : "";
-    return `
-      <div class="shop-row">
-        <div>
-          <strong>${unit.name}</strong>
-          <span>${unit.type} · ${unit.cost} PO · Limite ${maxLabel} · Achetés ${owned}</span>
-        </div>
-        <button class="button secondary" type="button" data-unit="${unit.id}" ${disabled}>Acheter</button>
-      </div>
-    `;
-  }).join("");
-}
-
-function renderEquipmentControls() {
-  const memberSelect = el("member-select");
-  const equipmentSelect = el("equipment-select");
-  memberSelect.innerHTML = state.members.length
-    ? state.members.map((member) => `<option value="${member.id}">${member.name}</option>`).join("")
-    : `<option>Aucun membre</option>`;
-  equipmentSelect.innerHTML = selectedWarband().equipment.map((item) => `<option value="${item.name}">${item.name} - ${item.cost} PO</option>`).join("");
-  el("buy-equipment").disabled = state.members.length === 0;
-}
-
-function statsTable(stats) {
-  const keys = ["M", "CC", "CT", "F", "E", "PV", "I", "A", "Cd"];
-  return `<table class="mini-stats"><tbody><tr>${keys.map((key) => `<th>${key}</th>`).join("")}</tr><tr>${keys.map((key) => `<td>${stats[key]}</td>`).join("")}</tr></tbody></table>`;
-}
-
-function renderMembers() {
-  const container = el("member-list");
-  el("active-warband-label").textContent = `${selectedWarband().name} · ${state.members.length} membre(s) · ${state.validated ? "validée" : "brouillon"}`;
-  if (!state.members.length) {
-    container.innerHTML = `<p class="empty-state">Aucun membre acheté pour le moment.</p>`;
-    return;
-  }
-  container.innerHTML = state.members.map((member) => `
-    <article class="member-card">
-      <div class="member-main">
-        <div>
-          <input class="member-name" data-member-name="${member.id}" value="${member.name}" aria-label="Nom du membre" />
-          <p>${member.type} · Niveau ${member.level} · XP ${member.xp} · Coût ${member.cost} PO</p>
-        </div>
-        <select data-status="${member.id}" aria-label="Statut en combat">
-          ${statusOptions.map((status) => `<option value="${status}" ${member.status === status ? "selected" : ""}>${status}</option>`).join("")}
-        </select>
-      </div>
-      ${statsTable(member.stats)}
-      <div class="member-meta">
-        <label>XP <input type="number" min="0" data-xp="${member.id}" value="${member.xp}" /></label>
-        <label>Niveau <input type="number" min="1" data-level="${member.id}" value="${member.level}" /></label>
-      </div>
-      <div class="equipment-tags">${member.equipment.length ? member.equipment.map((item) => `<span>${item.name}</span>`).join("") : "<em>Aucun équipement</em>"}</div>
-      <textarea data-notes="${member.id}" placeholder="Notes, blessures, compétences à venir...">${member.notes || ""}</textarea>
-      <div class="member-actions">
-        <button class="button danger" type="button" data-remove="${member.id}">Retirer</button>
-      </div>
-    </article>
-  `).join("");
-}
-
-function bindDynamicActions() {
-  document.querySelectorAll("[data-warband]").forEach((button) => button.addEventListener("click", () => changeWarband(button.dataset.warband)));
-  document.querySelectorAll("[data-unit]").forEach((button) => button.addEventListener("click", () => {
-    const unit = selectedWarband().units.find((item) => item.id === button.dataset.unit);
-    addMember(unit);
-  }));
-  document.querySelectorAll("[data-remove]").forEach((button) => button.addEventListener("click", () => removeMember(button.dataset.remove)));
-  document.querySelectorAll("[data-member-name]").forEach((input) => input.addEventListener("input", () => updateMember(input.dataset.memberName, { name: input.value })));
-  document.querySelectorAll("[data-status]").forEach((select) => select.addEventListener("change", () => updateMember(select.dataset.status, { status: select.value })));
-  document.querySelectorAll("[data-xp]").forEach((input) => input.addEventListener("change", () => updateMember(input.dataset.xp, { xp: Number(input.value) || 0 })));
-  document.querySelectorAll("[data-level]").forEach((input) => input.addEventListener("change", () => updateMember(input.dataset.level, { level: Number(input.value) || 1 })));
-  document.querySelectorAll("[data-notes]").forEach((textarea) => textarea.addEventListener("input", () => updateMember(textarea.dataset.notes, { notes: textarea.value })));
-}
-
-function updateMember(memberId, patch) {
-  const member = state.members.find((item) => item.id === memberId);
-  if (!member) return;
-  Object.assign(member, patch);
-  saveRoster();
-  renderBudget();
-}
-
-function render() {
-  renderProfile();
-  renderBudget();
-  renderWarbands();
-  renderShop();
-  renderEquipmentControls();
-  renderMembers();
-  bindDynamicActions();
-}
-
 el("save-profile")?.addEventListener("click", () => {
   const nextProfile = { name: el("player-name").value.trim(), email: el("player-email").value.trim() };
-  localStorage.setItem("herocorp-profile", JSON.stringify(nextProfile));
+  localStorage.setItem(ROSTER_PROFILE_KEY, JSON.stringify(nextProfile));
   Object.assign(profile, nextProfile);
   renderProfile();
   window.dispatchEvent(new CustomEvent("herocorp:profile", { detail: nextProfile }));
@@ -363,16 +508,29 @@ el("buy-equipment")?.addEventListener("click", buyEquipment);
 el("validate-roster")?.addEventListener("click", () => {
   state.validated = true;
   saveRoster();
-  render();
-  syncRosterSafely();
+  syncRosterSafely("sync-line");
+  window.location.href = "mordheim-ma-bande.html";
 });
-el("sync-roster")?.addEventListener("click", syncRosterSafely);
+el("sync-roster")?.addEventListener("click", () => syncRosterSafely("sync-line"));
+el("detail-sync")?.addEventListener("click", () => syncRosterSafely("detail-sync-line"));
 el("reset-roster")?.addEventListener("click", () => {
   if (!confirm("Supprimer la bande actuelle ?")) return;
   state.members = [];
   state.validated = false;
+  delete state.cloudWarbandId;
   saveRoster();
-  render();
+  renderAll();
+});
+el("equipment-close")?.addEventListener("click", closeEquipmentModal);
+el("detail-buy-equipment")?.addEventListener("click", () => {
+  const equipmentName = el("detail-equipment-select")?.value;
+  if (buyEquipmentFor(activeEquipmentMemberId, equipmentName)) {
+    closeEquipmentModal();
+    renderDetail();
+  }
+});
+el("equipment-modal")?.addEventListener("click", (event) => {
+  if (event.target === el("equipment-modal")) closeEquipmentModal();
 });
 
-if (document.body.classList.contains("roster-page")) render();
+renderAll();

@@ -25,6 +25,7 @@ create table if not exists public.warband_members (
   unit_id text not null,
   name text not null,
   type text not null,
+  group_name text not null default '',
   cost integer not null default 0,
   stats jsonb not null default '{}'::jsonb,
   xp integer not null default 0,
@@ -34,6 +35,8 @@ create table if not exists public.warband_members (
   combat_status text not null default 'Disponible',
   notes text not null default ''
 );
+
+alter table public.warband_members add column if not exists group_name text not null default '';
 
 alter table public.profiles enable row level security;
 alter table public.warbands enable row level security;

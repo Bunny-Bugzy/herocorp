@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Cr&eacute;er une bande - HeroCorp</title>
+    <title>Cr&eacute;er ma bande - HeroCorp</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body class="roster-page">
@@ -19,15 +19,18 @@
         <div class="nav-group">
           <a class="nav-parent" href="jeux-role.html">Jeux de r&ocirc;le</a>
           <div class="dropdown" aria-label="Sous-parties Jeux de r&ocirc;le">
-            <a href="adjin.html">ADJIN</a>
             <a href="hero-leveling.html">Hero Leveling</a>
+            <a href="zombia.html">Zombia</a>
+            <a href="adjin.html">ADJIN</a>
+            <a href="battle-royale.html">Battle Royale</a>
             <a href="lost-memories.html">Lost Memories</a>
           </div>
         </div>
         <div class="nav-group">
           <a class="nav-parent" href="mordheim.html">Mordheim</a>
           <div class="dropdown" aria-label="Sous-parties Mordheim">
-            <a href="mordheim-bande.html">Cr&eacute;er une bande</a>
+            <a href="mordheim-bande.html">Cr&eacute;er ma bande</a>
+            <a href="mordheim-ma-bande.html">Ma bande</a>
             <a href="mordheim-hommes-lezards.html">Hommes-l&eacute;zards</a>
           </div>
         </div>
@@ -36,8 +39,8 @@
 
     <main>
       <section class="page-hero section roster-hero">
-        <h1>Cr&eacute;er une bande</h1>
-        <p>Construis ton &eacute;quipe Mordheim avec 500 PO, choisis une bande, ach&egrave;te les membres et pr&eacute;pare leur fiche de campagne.</p>
+        <h1>Cr&eacute;er ma bande</h1>
+        <p>🛡️ Construis ton &eacute;quipe Mordheim avec 500 PO, choisis une bande, ach&egrave;te les membres et valide-la pour ouvrir la fiche compl&egrave;te.</p>
         <div class="roster-summary" aria-label="Budget de bande">
           <div><span>Budget</span><strong id="budget-total">500 PO</strong></div>
           <div><span>D&eacute;pens&eacute;</span><strong id="budget-spent">0 PO</strong></div>
@@ -48,7 +51,7 @@
       <section class="section roster-shell">
         <aside class="auth-panel" aria-label="Connexion">
           <h2>Compte HeroCorp</h2>
-          <p>La connexion est maintenant globale : utilise le bouton du haut du site pour te connecter. Cette page reprend le joueur actif.</p>
+          <p>🔐 Connecte-toi avec le bouton du haut du site. En ligne, Supabase permettra de retrouver ta bande sur un autre PC.</p>
           <label for="player-name">Nom du joueur</label>
           <input id="player-name" type="text" placeholder="Ex : Seb" autocomplete="name" />
           <label for="player-email">Email</label>
@@ -61,6 +64,7 @@
           <div class="builder-grid">
             <article class="builder-card">
               <h2>1. Choisir la bande</h2>
+              <div class="saved-rosters" id="saved-rosters"></div>
               <div class="warband-options" id="warband-options"></div>
             </article>
 
@@ -87,7 +91,7 @@
                 <p id="active-warband-label">Choisis une bande pour commencer.</p>
               </div>
               <div class="roster-actions">
-                <button class="button primary" type="button" id="validate-roster">Valider la bande</button>
+                <button class="button primary" type="button" id="validate-roster">Valider et ouvrir ma bande</button>
                 <button class="button secondary" type="button" id="sync-roster">Sauvegarder en ligne</button>
                 <button class="button danger" type="button" id="reset-roster">R&eacute;initialiser</button>
               </div>
@@ -108,4 +112,3 @@
     <script src="roster.js"></script>
   </body>
 </html>
-

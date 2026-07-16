@@ -20,10 +20,8 @@ const panels = document.querySelectorAll(".panel");
 tabs.forEach((tab) => {
   tab.addEventListener("click", () => {
     const panelName = tab.getAttribute("data-panel");
-
     tabs.forEach((item) => item.classList.remove("active"));
     panels.forEach((panel) => panel.classList.remove("active"));
-
     tab.classList.add("active");
     document.querySelector(`#panel-${panelName}`)?.classList.add("active");
   });
@@ -70,15 +68,16 @@ function createAuthShell() {
   modal.hidden = true;
   modal.innerHTML = `
     <div class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title">
-      <button class="auth-close" type="button" aria-label="Fermer">×</button>
+      <button class="auth-close" type="button" aria-label="Fermer">&times;</button>
       <h2 id="auth-title">Connexion HeroCorp</h2>
-      <p class="auth-copy">Connecte-toi pour retrouver tes bandes, fiches et futurs outils HeroCorp.</p>
+      <p class="auth-copy">Connecte-toi ou crée ton compte pour retrouver tes bandes, fiches et futurs outils HeroCorp.</p>
       <label for="global-player-name">Nom du joueur</label>
       <input id="global-player-name" type="text" autocomplete="name" placeholder="Ex : Seb" />
       <label for="global-player-email">Email</label>
       <input id="global-player-email" type="email" autocomplete="email" placeholder="nom@exemple.fr" />
       <div class="auth-actions">
         <button class="button primary" type="button" id="global-login">Se connecter</button>
+        <button class="button secondary" type="button" id="global-signup">Créer un compte</button>
         <button class="button secondary" type="button" id="global-logout">Se déconnecter</button>
       </div>
       <p class="session-line" id="global-session">Aucun joueur connecté.</p>
@@ -97,6 +96,7 @@ function createAuthShell() {
     if (event.target === modal) modal.hidden = true;
   });
   modal.querySelector("#global-login").addEventListener("click", login);
+  modal.querySelector("#global-signup").addEventListener("click", signup);
   modal.querySelector("#global-logout").addEventListener("click", logout);
 
   refreshAuthUi();
@@ -163,13 +163,44 @@ async function login() {
       }
     } catch {
       const sessionLine = document.querySelector("#global-session");
-      if (sessionLine) {
-        sessionLine.textContent = "Supabase est indisponible ici. Connexion locale activée.";
-      }
+      if (sessionLine) sessionLine.textContent = "Supabase est indisponible ici. Connexion locale activée.";
     }
     saveLocalProfile({ name: name || email, email });
     refreshAuthUi({ name: name || email, email });
     return;
+  }
+
+  saveLocalProfile({ name: name || email, email });
+  refreshAuthUi({ name: name || email, email });
+}
+
+async function signup() {
+  const name = document.querySelector("#global-player-name")?.value.trim() || "";
+  const email = document.querySelector("#global-player-email")?.value.trim() || "";
+  const sessionLine = document.querySelector("#global-session");
+  if (!email) {
+    if (sessionLine) sessionLine.textContent = "Entre ton email pour créer un compte.";
+    return;
+  }
+
+  if (supabaseClient) {
+    try {
+      const { error } = await supabaseClient.auth.signInWithOtp({
+        email,
+        options: {
+          shouldCreateUser: true,
+          emailRedirectTo: window.location.href,
+          data: { display_name: name || email }
+        }
+      });
+      if (sessionLine) {
+        sessionLine.textContent = error
+          ? `Erreur Supabase : ${error.message}`
+          : "Compte demandé. Vérifie tes emails pour confirmer la connexion.";
+      }
+    } catch {
+      if (sessionLine) sessionLine.textContent = "Mode local : compte créé sur ce navigateur.";
+    }
   }
 
   saveLocalProfile({ name: name || email, email });
@@ -183,4 +214,20 @@ async function logout() {
   refreshAuthUi({});
 }
 
+function protectMemberLinks() {
+  document.querySelectorAll(".member-only").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const profile = getLocalProfile();
+      if (profile.name || profile.email) return;
+      event.preventDefault();
+      document.querySelector(".auth-trigger")?.click();
+      const sessionLine = document.querySelector("#global-session");
+      if (sessionLine) {
+        sessionLine.textContent = "Connecte-toi ou crée un compte pour ouvrir ce lien membre.";
+      }
+    });
+  });
+}
+
 createAuthShell();
+protectMemberLinks();

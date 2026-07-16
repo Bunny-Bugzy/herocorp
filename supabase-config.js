@@ -1,4 +1,2 @@
-window.HEROCORP_SUPABASE = {
-  url: "https://yhbwnhofxdrruoqwafmu.supabase.co",
-  publishableKey: "sb_publishable_lHpWdGjupnex6rw6sQy3PQ_Jc0CRply"
-};
+codex mcp add supabase --url "https://mcp.supabase.com/mcp?project_ref=yhbwnhofxdrruoqwafmu&features=docs%2Caccount%2Cdatabase%2Cdebugging%2Cdevelopment%2Cfunctions%2Cbranching%2Cstorage"
+codex mcp login supabase
