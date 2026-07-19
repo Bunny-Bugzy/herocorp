@@ -3,19 +3,19 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Cr&eacute;er ma bande - HeroCorp</title>
-    <link rel="stylesheet" href="styles.css?v=20260716-2" />
+    <title>Créer une bande - HeroCorp</title>
+    <link rel="stylesheet" href="styles.css?v=20260719-14" />
   </head>
   <body class="roster-page">
     <header class="topbar">
       <a class="brand" href="index.html" aria-label="HeroCorp accueil">
-        <span class="brand-mark">HC</span>
+        <span class="brand-mark"><img src="herocorp-logo.png" alt="" /></span>
         <span>HeroCorp</span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
         <a href="index.html">Accueil</a>
-        <a href="outils.html">Outils</a>
+        <div class="nav-group"><a class="nav-parent" href="outils.html">Outils</a><div class="dropdown" aria-label="Sous-parties Outils"><a href="outils-des.html">Bo&icirc;te &agrave; d&eacute;s</a><a href="outils-noms.html">G&eacute;n&eacute;rateur de noms</a></div></div>
         <div class="nav-group">
           <a class="nav-parent" href="jeux-role.html">Jeux de r&ocirc;le</a>
           <div class="dropdown" aria-label="Sous-parties Jeux de r&ocirc;le">
@@ -29,9 +29,12 @@
         <div class="nav-group">
           <a class="nav-parent" href="mordheim.html">Mordheim</a>
           <div class="dropdown" aria-label="Sous-parties Mordheim">
-            <a href="mordheim-bande.html">Cr&eacute;er ma bande</a>
             <a href="mordheim-ma-bande.html">Ma bande</a>
+            <a href="mordheim-equipement.html">&Eacute;quipement</a>
             <a href="mordheim-hommes-lezards.html">Hommes-l&eacute;zards</a>
+            <a href="mordheim-bretonniens.html">Bretonniens</a>
+            <a href="mordheim-kermesse-chaos.html">Kermesse du Chaos</a>
+            <a href="mordheim-morts-vivants.html">Morts-vivants</a>
           </div>
         </div>
       </nav>
@@ -39,52 +42,56 @@
 
     <main>
       <section class="page-hero section roster-hero">
-        <h1>Cr&eacute;er ma bande</h1>
-        <p>🛡️ Construis ton &eacute;quipe Mordheim avec 500 PO, choisis une bande, ach&egrave;te les membres et valide-la pour ouvrir la fiche compl&egrave;te.</p>
+        <h1>Créer une bande</h1>
+        <p>&#128737; Construis ton &eacute;quipe Mordheim avec 500 CO : choisis ta race, recrute tes membres, puis valide ta bande.</p>
         <div class="roster-summary" aria-label="Budget de bande">
-          <div><span>Budget</span><strong id="budget-total">500 PO</strong></div>
-          <div><span>D&eacute;pens&eacute;</span><strong id="budget-spent">0 PO</strong></div>
-          <div><span>Restant</span><strong id="budget-left">500 PO</strong></div>
+          <div class="summary-wide"><span>Nom de bande</span><input id="warband-name" type="text" value="Nouvelle bande" /></div>
+          <div><span>Budget</span><strong id="budget-total">500 CO</strong></div>
+          <div><span>D&eacute;pens&eacute;</span><strong id="budget-spent">0 CO</strong></div>
+          <div><span>En attente</span><strong id="budget-pending">0 CO</strong></div>
+          <div><span>Restant</span><strong id="budget-left">500 CO</strong></div>
         </div>
       </section>
 
-      <section class="section roster-shell">
-        <aside class="auth-panel" aria-label="Connexion">
-          <h2>Compte HeroCorp</h2>
-          <p>🔐 Connecte-toi avec le bouton du haut du site. En ligne, Supabase permettra de retrouver ta bande sur un autre PC.</p>
-          <label for="player-name">Nom du joueur</label>
-          <input id="player-name" type="text" placeholder="Ex : Seb" autocomplete="name" />
-          <label for="player-email">Email</label>
-          <input id="player-email" type="email" placeholder="nom@exemple.fr" autocomplete="email" />
-          <button class="button primary" type="button" id="save-profile">Se connecter</button>
-          <p class="session-line" id="session-line">Aucun joueur connect&eacute;.</p>
-        </aside>
-
+      <section class="section roster-shell roster-shell-wide">
         <section class="builder-panel" aria-label="Constructeur de bande">
           <div class="builder-grid">
             <article class="builder-card">
-              <h2>1. Choisir la bande</h2>
+              <h2>&#9312; Choisir la race</h2>
+              <p class="step-hint">Commence ici : choisis une race disponible, puis valide pour passer aux recrues.</p>
               <div class="saved-rosters" id="saved-rosters"></div>
               <div class="warband-options" id="warband-options"></div>
+              <button class="button primary step-next" type="button" id="confirm-warband">Valider cette race</button>
             </article>
 
-            <article class="builder-card">
-              <h2>2. Acheter les membres</h2>
+            <article class="builder-card builder-step" id="step-recruits">
+              <h2>&#9313; Ajouter les membres</h2>
+              <p class="step-hint">Chaque recrue commence avec une dague gratuite. Ajoute une ou plusieurs fiches avant validation.</p>
               <div class="shop-list" id="unit-shop"></div>
             </article>
 
-            <article class="builder-card">
-              <h2>3. &Eacute;quiper</h2>
+            <article class="builder-card builder-step" id="step-equipment">
+              <h2>&#9314; &#127891; &Eacute;quiper</h2>
               <div class="equip-controls">
                 <select id="member-select" aria-label="Membre &agrave; &eacute;quiper"></select>
                 <select id="equipment-select" aria-label="&Eacute;quipement &agrave; acheter"></select>
                 <button class="button secondary" type="button" id="buy-equipment">Acheter</button>
               </div>
-              <p class="hint">L'&eacute;quipement achet&eacute; est ajout&eacute; au membre s&eacute;lectionn&eacute; et retir&eacute; du budget.</p>
+              <p class="hint">L'&eacute;quipement achet&eacute; est ajout&eacute; au membre s&eacute;lectionn&eacute; et retir&eacute; du budget en CO.</p>
             </article>
           </div>
 
-          <article class="roster-card">
+          <article class="roster-card builder-step" id="step-pending">
+            <div class="roster-card-head">
+              <div>
+                <h2>Fiche de la recrue</h2>
+                <p>Prépare le personnage, choisis son groupe et ses objets, puis valide pour l'ajouter à l'équipe.</p>
+              </div>
+            </div>
+            <div id="pending-recruit"></div>
+          </article>
+
+          <article class="roster-card builder-step" id="step-validate">
             <div class="roster-card-head">
               <div>
                 <h2>Fiche de bande</h2>
@@ -92,12 +99,11 @@
               </div>
               <div class="roster-actions">
                 <button class="button primary" type="button" id="validate-roster">Valider et ouvrir ma bande</button>
-                <button class="button secondary" type="button" id="sync-roster">Sauvegarder en ligne</button>
                 <button class="button danger" type="button" id="reset-roster">R&eacute;initialiser</button>
               </div>
             </div>
             <div class="member-list" id="member-list"></div>
-            <p class="session-line" id="sync-line">Sauvegarde locale active. Connecte-toi avec Supabase pour la sauvegarde en ligne.</p>
+            <p class="session-line" id="sync-line">Compte requis : la bande sera sauvegardee en ligne a la validation.</p>
           </article>
         </section>
       </section>
@@ -107,9 +113,62 @@
       <p>HeroCorp - hub de projets personnel.</p>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-config.js?v=20260716-2"></script>
-    <script src="script.js?v=20260716-2"></script>
-    <script src="roster.js"></script>
+    <script src="supabase-config.js?v=20260719-14"></script>
+    <script src="script.js?v=20260719-14"></script>
+    <script src="roster.js?v=20260719-14"></script>
   </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 

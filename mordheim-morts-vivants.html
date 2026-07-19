@@ -1,0 +1,416 @@
+﻿<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Morts-vivants - HeroCorp</title>
+    <link rel="stylesheet" href="styles.css?v=20260719-14" />
+  </head>
+  <body class="dossier-page">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="HeroCorp accueil">
+        <span class="brand-mark"><img src="herocorp-logo.png" alt="" /></span>
+        <span>HeroCorp</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <div class="nav-group">
+          <a class="nav-parent" href="outils.html">Outils</a>
+          <div class="dropdown" aria-label="Sous-parties Outils">
+            <a href="outils-des.html">Bo&icirc;te &agrave; d&eacute;s</a>
+          </div>
+        </div>
+        <div class="nav-group">
+          <a class="nav-parent" href="jeux-role.html">Jeux de r&ocirc;le</a>
+          <div class="dropdown" aria-label="Sous-parties Jeux de r&ocirc;le">
+            <a href="hero-leveling.html">Hero Leveling</a>
+            <a href="zombia.html">Zombia</a>
+            <a href="adjin.html">ADJIN</a>
+            <a href="battle-royale.html">Battle Royale</a>
+            <a href="lost-memories.html">Lost Memories</a>
+          </div>
+        </div>
+        <div class="nav-group">
+          <a class="nav-parent" href="mordheim.html">Mordheim</a>
+          <div class="dropdown" aria-label="Sous-parties Mordheim">
+            <a href="mordheim-ma-bande.html">Ma bande</a>
+            <a href="mordheim-equipement.html">&Eacute;quipement</a>
+            <a href="mordheim-hommes-lezards.html">Hommes-l&eacute;zards</a>
+            <a href="mordheim-bretonniens.html">Bretonniens</a>
+            <a href="mordheim-kermesse-chaos.html">Kermesse du Chaos</a>
+            <a href="mordheim-morts-vivants.html">Morts-vivants</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero section">
+        <h1>Mordheim</h1>
+        <p>Sous-partie : Morts-vivants.</p>
+        <div class="breadcrumb">
+          <a href="mordheim.html">Mordheim</a>
+          <span>Morts-vivants</span>
+        </div>
+      </section>
+
+      <section class="section mordheim single-dossier">
+        <article class="lizardmen">
+          <header class="dossier-header">
+            <div>
+              <h2>Bande de Morts-vivants</h2>
+              <p>
+                Une bande domin&eacute;e par un Vampire, soutenue par la magie noire, les serviteurs vivants
+                et une masse de cr&eacute;atures qui ne connaissent ni peur, ni fatigue, ni piti&eacute;.
+              </p>
+            </div>
+            <dl class="quick-stats">
+              <div><dt>Budget initial</dt><dd>500 CO</dd></div>
+              <div><dt>Taille de bande</dt><dd>3 &agrave; 15 figurines</dd></div>
+              <div><dt>Chef</dt><dd>1 Vampire</dd></div>
+            </dl>
+          </header>
+
+          <div class="tabs" role="tablist" aria-label="Contenu Morts-vivants">
+            <button class="tab active" type="button" data-panel="histoire">Histoire</button>
+            <button class="tab" type="button" data-panel="regles">R&egrave;gles</button>
+            <button class="tab" type="button" data-panel="recrutement">Recrutement</button>
+            <button class="tab" type="button" data-panel="equipement">&Eacute;quipement</button>
+            <button class="tab" type="button" data-panel="profils">Profils</button>
+            <button class="tab" type="button" data-panel="magie">N&eacute;cromancie</button>
+            <button class="tab" type="button" data-panel="aide">Aide de jeu</button>
+          </div>
+
+          <div class="panel active" id="panel-histoire">
+            <h3>Histoire</h3>
+            <p>
+              Les Morts-vivants entrent dans Mordheim comme une mar&eacute;e froide. Les Vampires viennent y
+              chercher la malepierre pour accro&icirc;tre leur puissance, renforcer leurs domaines ou gagner
+              les faveurs d'un ma&icirc;tre plus ancien. Autour d'eux, la cit&eacute; maudite devient un garde-manger,
+              un cimeti&egrave;re et un laboratoire.
+            </p>
+            <p>
+              Le N&eacute;cromancien rel&egrave;ve les corps tomb&eacute;s dans les ruelles, les Parias servent par peur ou par
+              promesse de pouvoir, les Goules se ruent sur les bless&eacute;s, les Zombies saturent les passages et
+              les Loups funestes traquent les isol&eacute;s. La bande ne brille pas par la finesse morale, mais elle
+              est excellente pour user l'adversaire et lui imposer un rythme qu'il n'aime pas.
+            </p>
+            <p class="dossier-note">
+              &#129656; Esprit de jeu : prot&egrave;ge ton Vampire, multiplie les menaces de Peur et force l'ennemi
+              &agrave; perdre ses actions sur des cibles qui ne rapportent pas toujours d'exp&eacute;rience.
+            </p>
+          </div>
+
+          <div class="panel" id="panel-regles">
+            <h3>R&egrave;gles sp&eacute;ciales</h3>
+            <div class="rules-grid">
+              <article>
+                <h4>&#129499; Chef Vampire</h4>
+                <p>
+                  Le Vampire est le centre de la bande : puissant, rapide, cher et dangereux. Son Commandement
+                  aide la bande, mais sa perte est catastrophique. Il doit choisir ses combats au lieu de tout
+                  porter seul.
+                </p>
+              </article>
+              <article>
+                <h4>&#128561; Peur</h4>
+                <p>
+                  Beaucoup de figurines de la bande provoquent la Peur. C'est une arme invisible : elle peut
+                  ralentir une charge, casser un plan adverse ou prot&eacute;ger une figurine fragile au bon moment.
+                </p>
+              </article>
+              <article>
+                <h4>&#9760;&#65039; Immunit&eacute;s</h4>
+                <p>
+                  Les morts sans esprit ignorent les effets psychologiques ordinaires et les poisons. Ils ne
+                  r&eacute;agissent pas comme des combattants vivants, ce qui les rend tr&egrave;s fiables pour tenir une zone.
+                </p>
+              </article>
+              <article>
+                <h4>&#129702; Pas de douleur</h4>
+                <p>
+                  Plusieurs morts-vivants encaissent les blessures d'une mani&egrave;re particuli&egrave;re : un r&eacute;sultat
+                  sonn&eacute; est souvent trait&eacute; comme une mise &agrave; terre. Ils sont p&eacute;nibles &agrave; neutraliser proprement.
+                </p>
+              </article>
+              <article>
+                <h4>&#129503; Sans apprentissage</h4>
+                <p>
+                  Les Zombies et Loups funestes ne gagnent pas d'exp&eacute;rience. Ils servent surtout &agrave; bloquer,
+                  menacer, prot&eacute;ger les h&eacute;ros et gagner du temps.
+                </p>
+              </article>
+              <article>
+                <h4>&#128220; N&eacute;cromancie</h4>
+                <p>
+                  Le N&eacute;cromancien ajoute du contr&ocirc;le et de la souplesse. Dans la fiche de bande, note tes sorts
+                  avec leur difficult&eacute;, leur port&eacute;e et leur effet pour les retrouver vite pendant la partie.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <div class="panel" id="panel-recrutement">
+            <h3>Choix des guerriers</h3>
+            <table>
+              <thead>
+                <tr><th>Entr&eacute;e</th><th>Limite</th><th>Co&ucirc;t</th><th>XP</th><th>R&ocirc;le</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Vampire</td><td>1 obligatoire</td><td>110 CO</td><td>20</td><td>Chef, duel, menace principale</td></tr>
+                <tr><td>N&eacute;cromancien</td><td>0-1</td><td>35 CO</td><td>8</td><td>Sorcier, soutien, contr&ocirc;le</td></tr>
+                <tr><td>Parias</td><td>0-3</td><td>20 CO</td><td>0</td><td>H&eacute;ros &eacute;conomiques, progression</td></tr>
+                <tr><td>Goules</td><td>Illimit&eacute;</td><td>40 CO</td><td>0</td><td>Corps-&agrave;-corps, Peur, agressivit&eacute;</td></tr>
+                <tr><td>Zombies</td><td>Illimit&eacute;</td><td>15 CO</td><td>0</td><td>&Eacute;cran, blocage, objectifs</td></tr>
+                <tr><td>Loups funestes</td><td>0-5</td><td>50 CO</td><td>0</td><td>Vitesse, flanc, poursuite</td></tr>
+              </tbody>
+            </table>
+            <p>
+              Une bande de d&eacute;part solide garde assez de CO pour aligner plusieurs figurines. Le Vampire est
+              tr&egrave;s fort, mais une bande trop petite peut perdre sur les objectifs ou subir un test de d&eacute;route trop vite.
+            </p>
+          </div>
+
+          <div class="panel" id="panel-equipement">
+            <h3>Liste d'&eacute;quipement</h3>
+            <div class="rules-grid">
+              <article>
+                <h4>&#9876;&#65039; Armes communes</h4>
+                <p>
+                  Dague gratuite, masse, marteau, hache, &eacute;p&eacute;e, lance, hallebarde et arme &agrave; deux mains.
+                  Les Parias aiment les armes simples et bon march&eacute;, tandis que le Vampire peut porter des
+                  armes plus ambitieuses.
+                </p>
+              </article>
+              <article>
+                <h4>&#127993; Tir</h4>
+                <p>
+                  Arc court et arc donnent une option &agrave; distance aux vivants de la bande. Ce n'est pas le c&oelig;ur
+                  du style Morts-vivants, mais cela peut forcer l'ennemi &agrave; bouger.
+                </p>
+              </article>
+              <article>
+                <h4>&#128737;&#65039; Protection</h4>
+                <p>
+                  Armure l&eacute;g&egrave;re, armure lourde, bouclier et casque permettent de garder les h&eacute;ros importants
+                  en vie. Le Vampire m&eacute;rite souvent une protection, car il repr&eacute;sente une grosse part de la valeur.
+                </p>
+              </article>
+              <article>
+                <h4>&#128214; Livre des morts</h4>
+                <p>
+                  Objet rare et co&ucirc;teux, r&eacute;serv&eacute; aux praticiens de la n&eacute;cromancie selon la campagne. Il sert
+                  &agrave; renforcer le th&egrave;me magique et se note dans les objets de la fiche.
+                </p>
+              </article>
+              <article>
+                <h4>&#129503; Restrictions</h4>
+                <p>
+                  Goules, Zombies et Loups funestes ne s'&eacute;quipent pas comme des guerriers classiques dans le
+                  cr&eacute;ateur de bande. Leurs griffes, morsures et r&egrave;gles de profil font d&eacute;j&agrave; leur identit&eacute;.
+                </p>
+              </article>
+              <article>
+                <h4>&#128176; Conseil CO</h4>
+                <p>
+                  Ne d&eacute;pense pas tout en armes au d&eacute;part. Quelques Zombies ou Parias suppl&eacute;mentaires peuvent
+                  &ecirc;tre plus utiles qu'un h&eacute;ros trop charg&eacute; en &eacute;quipement.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <div class="panel" id="panel-profils">
+            <h3>Profils</h3>
+            <h4>H&eacute;ros</h4>
+            <div class="profile-grid">
+              <article class="profile-card">
+                <h4>1 Vampire, 110 CO</h4>
+                <p>
+                  Le meilleur combattant de la bande : rapide, fort, endurant et dot&eacute; de 2 PV. Il peut gagner
+                  une partie, mais il attire toutes les menaces. Utilise-le pour finir les combats importants,
+                  pas pour recevoir toute la table adverse.
+                </p>
+                <table><tbody><tr><th>M</th><th>CC</th><th>CT</th><th>F</th><th>E</th><th>PV</th><th>I</th><th>A</th><th>Cd</th></tr><tr><td>6</td><td>4</td><td>4</td><td>4</td><td>4</td><td>2</td><td>5</td><td>2</td><td>8</td></tr></tbody></table>
+                <p><strong>R&egrave;gles :</strong> Chef, Peur, immunit&eacute; au poison, pas de douleur. <strong>&Eacute;quipement :</strong> liste des h&eacute;ros.</p>
+              </article>
+              <article class="profile-card">
+                <h4>0-1 N&eacute;cromancien, 35 CO</h4>
+                <p>
+                  Moins solide qu'un combattant, mais tr&egrave;s utile sur la dur&eacute;e. Sa magie donne de la pression,
+                  du soutien ou du contr&ocirc;le selon le sort choisi. Il doit rester prot&eacute;g&eacute; derri&egrave;re les lignes.
+                </p>
+                <table><tbody><tr><th>M</th><th>CC</th><th>CT</th><th>F</th><th>E</th><th>PV</th><th>I</th><th>A</th><th>Cd</th></tr><tr><td>4</td><td>3</td><td>3</td><td>3</td><td>3</td><td>1</td><td>3</td><td>1</td><td>7</td></tr></tbody></table>
+                <p><strong>R&egrave;gles :</strong> Sorcier, N&eacute;cromancie. <strong>&Eacute;quipement :</strong> liste des h&eacute;ros.</p>
+              </article>
+              <article class="profile-card">
+                <h4>0-3 Parias, 20 CO</h4>
+                <p>
+                  Serviteurs vivants, peu impressionnants au d&eacute;but, mais essentiels pour les jets d'exploration
+                  et la progression de campagne. Ils sont parfaits pour porter de l'&eacute;quipement simple.
+                </p>
+                <table><tbody><tr><th>M</th><th>CC</th><th>CT</th><th>F</th><th>E</th><th>PV</th><th>I</th><th>A</th><th>Cd</th></tr><tr><td>4</td><td>2</td><td>2</td><td>3</td><td>3</td><td>1</td><td>3</td><td>1</td><td>7</td></tr></tbody></table>
+                <p><strong>R&ocirc;le :</strong> h&eacute;ros &eacute;conomique, porteur d'objectifs, progression. <strong>&Eacute;quipement :</strong> liste des h&eacute;ros.</p>
+              </article>
+            </div>
+
+            <h4>Hommes de main et cr&eacute;atures</h4>
+            <div class="profile-grid">
+              <article class="profile-card">
+                <h4>Goules, 40 CO</h4>
+                <p>
+                  Combattants sauvages, solides pour leur prix avec E 4 et 2 Attaques. Elles provoquent la Peur
+                  et peuvent gagner des combats contre des adversaires mal pr&eacute;par&eacute;s.
+                </p>
+                <table><tbody><tr><th>M</th><th>CC</th><th>CT</th><th>F</th><th>E</th><th>PV</th><th>I</th><th>A</th><th>Cd</th></tr><tr><td>4</td><td>2</td><td>2</td><td>3</td><td>4</td><td>1</td><td>3</td><td>2</td><td>5</td></tr></tbody></table>
+                <p><strong>R&egrave;gles :</strong> Peur. <strong>&Eacute;quipement :</strong> aucun &eacute;quipement classique dans le cr&eacute;ateur.</p>
+              </article>
+              <article class="profile-card">
+                <h4>Zombies, 15 CO</h4>
+                <p>
+                  Lents, maladroits, mais parfaits pour occuper l'espace. Ils prot&egrave;gent les h&eacute;ros, bloquent les
+                  couloirs et obligent l'adversaire &agrave; perdre du temps sur des cibles peu ch&egrave;res.
+                </p>
+                <table><tbody><tr><th>M</th><th>CC</th><th>CT</th><th>F</th><th>E</th><th>PV</th><th>I</th><th>A</th><th>Cd</th></tr><tr><td>4</td><td>2</td><td>0</td><td>3</td><td>3</td><td>1</td><td>1</td><td>1</td><td>5</td></tr></tbody></table>
+                <p><strong>R&egrave;gles :</strong> Peur, ne court pas, immunit&eacute;s, pas de douleur, pas d'XP. <strong>&Eacute;quipement :</strong> aucun.</p>
+              </article>
+              <article class="profile-card">
+                <h4>0-5 Loups funestes, 50 CO</h4>
+                <p>
+                  La vitesse de la bande. Ils menacent les flancs, rattrapent les tireurs et forcent l'adversaire
+                  &agrave; respecter une grande zone de charge.
+                </p>
+                <table><tbody><tr><th>M</th><th>CC</th><th>CT</th><th>F</th><th>E</th><th>PV</th><th>I</th><th>A</th><th>Cd</th></tr><tr><td>9</td><td>3</td><td>0</td><td>4</td><td>3</td><td>1</td><td>2</td><td>1</td><td>4</td></tr></tbody></table>
+                <p><strong>R&egrave;gles :</strong> Peur, charge brutale, ne court pas, immunit&eacute;s, pas de douleur, pas d'XP.</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="panel" id="panel-magie">
+            <h3>N&eacute;cromancie</h3>
+            <p>
+              La n&eacute;cromancie est le moteur tactique des Morts-vivants. Le N&eacute;cromancien commence avec un sort
+              d&eacute;termin&eacute; al&eacute;atoirement et peut en apprendre d'autres en campagne. Il lance pendant la phase de
+              tir, sur 2D6, en atteignant la difficult&eacute; indiqu&eacute;e. Comme tout doit rester rapide &agrave; table, note
+              le sort sur la fiche du N&eacute;cromancien avec le bouton <strong>+ sort</strong>.
+            </p>
+            <div class="spell-list">
+              <article>
+                <h4>1. Voleur de vie, difficult&eacute; 10</h4>
+                <p>Choisis une figurine &agrave; 6 pouces. Elle perd 1 PV sans sauvegarde d'armure, et le N&eacute;cromancien gagne 1 PV suppl&eacute;mentaire jusqu'&agrave; la fin de la bataille. Ce gain peut d&eacute;passer son nombre de PV de d&eacute;part.</p>
+                <p><strong>Limite :</strong> ne fonctionne pas sur les Poss&eacute;d&eacute;s ni sur les Morts-vivants.</p>
+                <p><strong>Guide :</strong> difficile &agrave; lancer mais tr&egrave;s fort pour sauver ton sorcier ou finir un h&eacute;ros isol&eacute;.</p>
+              </article>
+              <article>
+                <h4>2. R&eacute;animation, difficult&eacute; 5</h4>
+                <p>Un Zombie mis hors de combat pendant la derni&egrave;re phase de tir ou de corps &agrave; corps revient imm&eacute;diatement en jeu. Place-le &agrave; 6 pouces du N&eacute;cromancien, sans le mettre directement au contact d'un ennemi.</p>
+                <p><strong>Guide :</strong> sort facile et tr&egrave;s fiable. Il transforme tes Zombies en ressources vraiment p&eacute;nibles &agrave; enlever.</p>
+              </article>
+              <article>
+                <h4>3. Vision de mort, difficult&eacute; 6</h4>
+                <p>Le N&eacute;cromancien provoque la Peur jusqu'&agrave; la fin de la bataille.</p>
+                <p><strong>Guide :</strong> simple mais utile. Un N&eacute;cromancien prot&eacute;g&eacute; par la Peur devient beaucoup moins facile &agrave; chasser avec une figurine isol&eacute;e.</p>
+              </article>
+              <article>
+                <h4>4. Sort de malheur, difficult&eacute; 9</h4>
+                <p>Choisis une figurine ennemie &agrave; 12 pouces. Elle doit faire un test sous sa Force avec 1D6. En cas d'&eacute;chec, lance directement sur le tableau des blessures.</p>
+                <p><strong>Guide :</strong> excellent contre les tireurs, sorciers et h&eacute;ros &agrave; faible Force. Moins fiable contre les gros combattants.</p>
+              </article>
+              <article>
+                <h4>5. Appel de Vanhel, difficult&eacute; 6</h4>
+                <p>Un Zombie ou un Loup funeste &agrave; 6 pouces du N&eacute;cromancien peut imm&eacute;diatement se d&eacute;placer de sa valeur de Mouvement. S'il termine au contact, il compte comme ayant charg&eacute;.</p>
+                <p><strong>Guide :</strong> l'un des meilleurs sorts de positionnement. Un Loup funeste peut menacer tr&egrave;s loin, et un Zombie peut bloquer un passage au moment exact.</p>
+              </article>
+              <article>
+                <h4>6. Sort d'&eacute;veil, automatique</h4>
+                <p>Si un h&eacute;ros ennemi meurt apr&egrave;s la bataille, le N&eacute;cromancien peut relever son corps comme Zombie sous ton contr&ocirc;le. Le nouveau Zombie garde son profil, ses armes et son armure, mais ne peut plus utiliser ses comp&eacute;tences ni gagner d'exp&eacute;rience.</p>
+                <p><strong>Guide :</strong> c'est un sort de campagne, pas un sort de bataille. Il raconte des histoires incroyables et peut transformer une victoire en vrai troph&eacute;e macabre.</p>
+              </article>
+            </div>
+
+            <h3>Pense-b&ecirc;te du N&eacute;cromancien</h3>
+            <div class="rules-grid">
+              <article>
+                <h4>&#128221; &Agrave; noter sur la fiche</h4>
+                <p>Titre du sort, difficult&eacute;, port&eacute;e, cible, dur&eacute;e et effet exact. Le but est de ne pas rouvrir le livre toutes les deux minutes pendant la partie.</p>
+              </article>
+              <article>
+                <h4>&#129504; Placement</h4>
+                <p>Le N&eacute;cromancien doit &ecirc;tre assez proche pour lancer &agrave; 6 ou 12 pouces, mais jamais seul. Un Zombie ou une Goule devant lui vaut souvent mieux qu'une armure.</p>
+              </article>
+              <article>
+                <h4>&#129503; Avec les Zombies</h4>
+                <p>R&eacute;animation et Appel de Vanhel rendent les Zombies utiles au-del&agrave; de leur profil. Ils bloquent, reviennent, occupent les couloirs et forcent l'ennemi &agrave; perdre du temps.</p>
+              </article>
+              <article>
+                <h4>&#128058; Avec les Loups funestes</h4>
+                <p>Appel de Vanhel peut transformer un Loup funeste en menace de charge surprise. Garde un loup pr&egrave;s du N&eacute;cromancien pour punir les tireurs et les objectifs mal gard&eacute;s.</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="panel" id="panel-aide">
+            <h3>Aide de jeu</h3>
+            <div class="rules-grid">
+              <article>
+                <h4>&#129656; Plan de d&eacute;part</h4>
+                <p>
+                  Vampire + N&eacute;cromancien + plusieurs Parias donnent une bonne base de campagne. Ajoute des
+                  Zombies pour l'&eacute;cran, puis choisis entre Goules pour frapper ou Loups pour la vitesse.
+                </p>
+              </article>
+              <article>
+                <h4>&#128682; Contr&ocirc;ler les rues</h4>
+                <p>
+                  Les Zombies sont excellents dans les passages &eacute;troits. Ils ne gagnent pas d'XP, mais ils
+                  prot&egrave;gent ceux qui en gagnent.
+                </p>
+              </article>
+              <article>
+                <h4>&#9876;&#65039; Choisir le bon combat</h4>
+                <p>
+                  Le Vampire doit frapper l&agrave; o&ugrave; le combat compte : h&eacute;ros adverse, objectif critique, perc&eacute;e
+                  sur un flanc. &Eacute;vite de l'envoyer trop loin sans soutien.
+                </p>
+              </article>
+              <article>
+                <h4>&#128200; Campagne</h4>
+                <p>
+                  Les Parias sont faibles, mais importants. Plus ils survivent, plus la bande gagne en revenus,
+                  comp&eacute;tences et options apr&egrave;s bataille.
+                </p>
+              </article>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer><p>HeroCorp - hub de projets personnel.</p></footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js?v=20260719-14"></script>
+    <script src="script.js?v=20260719-14"></script>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

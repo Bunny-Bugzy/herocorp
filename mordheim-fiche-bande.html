@@ -1,0 +1,279 @@
+﻿<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fiche de bande - HeroCorp</title>
+    <link rel="stylesheet" href="styles.css?v=20260719-14" />
+  </head>
+  <body class="band-page">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="HeroCorp accueil">
+        <span class="brand-mark"><img src="herocorp-logo.png" alt="" /></span>
+        <span>HeroCorp</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <div class="nav-group"><a class="nav-parent" href="outils.html">Outils</a><div class="dropdown" aria-label="Sous-parties Outils"><a href="outils-des.html">Bo&icirc;te &agrave; d&eacute;s</a><a href="outils-noms.html">G&eacute;n&eacute;rateur de noms</a></div></div>
+        <div class="nav-group">
+          <a class="nav-parent" href="jeux-role.html">Jeux de r&ocirc;le</a>
+          <div class="dropdown" aria-label="Sous-parties Jeux de r&ocirc;le">
+            <a href="hero-leveling.html">Hero Leveling</a>
+            <a href="zombia.html">Zombia</a>
+            <a href="adjin.html">ADJIN</a>
+            <a href="battle-royale.html">Battle Royale</a>
+            <a href="lost-memories.html">Lost Memories</a>
+          </div>
+        </div>
+        <div class="nav-group">
+          <a class="nav-parent" href="mordheim.html">Mordheim</a>
+          <div class="dropdown" aria-label="Sous-parties Mordheim">
+            <a href="mordheim-ma-bande.html">Ma bande</a>
+            <a href="mordheim-equipement.html">&Eacute;quipement</a>
+            <a href="mordheim-hommes-lezards.html">Hommes-l&eacute;zards</a>
+            <a href="mordheim-bretonniens.html">Bretonniens</a>
+            <a href="mordheim-kermesse-chaos.html">Kermesse du Chaos</a>
+            <a href="mordheim-morts-vivants.html">Morts-vivants</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero section roster-hero">
+        <h1>Fiche de bande</h1>
+        <p>&#9876; Tableau rapide, fiches d'unit&eacute;s, CO, valeur de bande, statuts, blessures, &eacute;quipement et progression.</p>
+        <div class="roster-summary" aria-label="R&eacute;sum&eacute; de bande">
+          <div><span>Bande</span><strong id="detail-warband">-</strong></div>
+          <div><span>Tr&eacute;sor</span><strong id="detail-money">500 CO</strong></div>
+          <div><span>Statut</span><strong id="detail-status">Brouillon</strong></div>
+          <div><span>CO d&eacute;pens&eacute;es</span><strong id="detail-spent">0 CO</strong></div>
+          <div><span>Unit&eacute;s</span><strong id="detail-recruits">0</strong></div>
+          <div><span>Valeur de bande</span><strong id="detail-rating">0</strong></div>
+          <div><span>Victoires</span><strong id="detail-wins">0</strong></div>
+          <div><span>D&eacute;routes</span><strong id="detail-routs">0</strong></div>
+          <div><span>Batailles</span><strong id="detail-battles">0</strong></div>
+        </div>
+        <div class="detail-name-editor">
+          <label>Nom de la bande
+            <input id="detail-warband-name" type="text" value="" />
+          </label>
+          <button class="button primary" type="button" id="detail-warband-name-save">Valider le nom</button>
+        </div>
+      </section>
+
+      <section class="section roster-detail-shell">
+        <article class="roster-card campaign-actions-card">
+          <div>
+            <h2>Campagne</h2>
+            <p>Enregistre une bataille ou ajoute simplement des CO au trésor de la bande.</p>
+          </div>
+          <div class="roster-actions">
+            <button class="button battle-button" type="button" id="battle-report">BATAILLE</button>
+            <button class="button secondary treasure-button" type="button" id="treasure-report">💰 Trésor</button>
+            <button class="button secondary" type="button" id="battle-history-open">📜 Historique</button>
+          </div>
+        </article>
+
+        <article class="roster-card">
+          <div class="roster-card-head">
+            <div>
+              <h2>Tableau rapide</h2>
+              <p id="detail-count">Aucune unit&eacute;.</p>
+            </div>
+            <div class="roster-actions">
+              <a class="button secondary" id="add-members-link" href="mordheim-bande.html">Ajouter des membres</a>
+              <a class="button secondary" href="mordheim-ma-bande.html">Retour &agrave; mes bandes</a>
+              <button class="button primary" type="button" id="detail-sync">Sauvegarder en ligne</button>
+            </div>
+          </div>
+          <div class="quick-table-wrap">
+            <table class="quick-table">
+              <thead>
+                <tr>
+                  <th>Nom</th>
+                  <th>R&ocirc;le</th>
+                  <th>Groupe</th>
+                  <th>XP</th>
+                  <th>Niv.</th>
+                  <th>Statut</th>
+                  <th>&Eacute;quipement</th>
+                  <th>Stats</th>
+                </tr>
+              </thead>
+              <tbody id="quick-member-table"></tbody>
+            </table>
+          </div>
+          <p class="session-line" id="detail-sync-line">Connecte-toi pour sauvegarder cette bande en ligne.</p>
+        </article>
+
+        <article class="roster-card">
+          <h2>Fiches des unit&eacute;s</h2>
+          <div class="member-list" id="detail-member-list"></div>
+        </article>
+      </section>
+    </main>
+
+    <div class="equipment-modal" id="equipment-modal" hidden>
+      <div class="equipment-dialog" role="dialog" aria-modal="true" aria-labelledby="equipment-title">
+        <button class="auth-close" type="button" id="equipment-close" aria-label="Fermer">&times;</button>
+        <h2 id="equipment-title">&#127891; Acheter un &eacute;quipement</h2>
+        <p class="auth-copy" id="equipment-target">Choisis une unit&eacute;.</p>
+        <select id="detail-equipment-select"></select>
+        <button class="button primary" type="button" id="detail-buy-equipment">Acheter</button>
+      </div>
+    </div>
+
+    <div class="equipment-modal" id="equipment-action-modal" hidden>
+      <div class="equipment-dialog" role="dialog" aria-modal="true" aria-labelledby="equipment-action-title">
+        <button class="auth-close" type="button" id="equipment-action-close" aria-label="Fermer">&times;</button>
+        <h2 id="equipment-action-title">&#127890; &Eacute;quipement</h2>
+        <p class="auth-copy" id="equipment-action-target">Choisis une action.</p>
+        <div class="equipment-action-grid">
+          <button class="button secondary" type="button" id="equipment-action-remove">Retirer et rembourser</button>
+          <button class="button secondary" type="button" id="equipment-action-store">Stocker dans l'inventaire</button>
+          <button class="button primary" type="button" id="equipment-action-sell">Vendre</button>
+        </div>
+        <p class="auth-copy">R&egrave;gle Mordheim : la vente rapporte la moiti&eacute; du prix indiqu&eacute;. Retirer sert &agrave; annuler une erreur d'achat.</p>
+      </div>
+    </div>
+
+    <div class="equipment-modal" id="member-action-modal" hidden>
+      <div class="equipment-dialog" role="dialog" aria-modal="true" aria-labelledby="member-action-title">
+        <button class="auth-close" type="button" id="member-action-close" aria-label="Fermer">&times;</button>
+        <h2 id="member-action-title">Retirer un membre</h2>
+        <p class="auth-copy" id="member-action-target">Choisis une situation.</p>
+        <div class="member-action-grid">
+          <button class="button secondary" type="button" id="member-action-restart">Recommencer</button>
+          <button class="button secondary" type="button" id="member-action-dismiss">Renvoyer</button>
+          <button class="button danger" type="button" id="member-action-dead">Mort d&eacute;finitive</button>
+        </div>
+        <p class="auth-copy"><strong>Recommencer</strong> annule l'achat et r&eacute;cup&egrave;re les CO. <strong>Renvoyer</strong> stocke l'&eacute;quipement mais ne rembourse pas le recrutement. <strong>Mort d&eacute;finitive</strong> supprime tout sans remboursement.</p>
+      </div>
+    </div>
+
+    <div class="equipment-modal" id="battle-modal" hidden>
+      <div class="equipment-dialog battle-dialog" role="dialog" aria-modal="true" aria-labelledby="battle-title">
+        <button class="auth-close" type="button" id="battle-close" aria-label="Fermer">&times;</button>
+        <h2 id="battle-title">&#9876; Fin de bataille</h2>
+        <div class="battle-main-grid">
+          <label>Résultat
+            <select id="battle-result">
+              <option value="Victoire">Victoire</option>
+              <option value="Déroute">Déroute</option>
+            </select>
+          </label>
+          <label>Gain de CO
+            <input id="battle-gain" type="number" min="0" value="0" />
+          </label>
+        </div>
+        <div class="battle-xp-grid" id="battle-xp-grid"></div>
+        <label>Résumé / blessures générales
+          <textarea id="battle-notes" placeholder="Ex : Kroxigor hors combat, chef gagne +1 XP, exploration réussie..."></textarea>
+        </label>
+        <button class="button primary" type="button" id="battle-save">Valider la bataille</button>
+      </div>
+    </div>
+
+    <div class="equipment-modal" id="battle-history-modal" hidden>
+      <div class="equipment-dialog battle-history-dialog" role="dialog" aria-modal="true" aria-labelledby="battle-history-title">
+        <button class="auth-close" type="button" id="battle-history-close" aria-label="Fermer">&times;</button>
+        <h2 id="battle-history-title">&#128220; Batailles passées</h2>
+        <div id="battle-history-list"></div>
+      </div>
+    </div>
+
+    <div class="equipment-modal" id="treasure-modal" hidden>
+      <div class="equipment-dialog" role="dialog" aria-modal="true" aria-labelledby="treasure-title">
+        <button class="auth-close" type="button" id="treasure-close" aria-label="Fermer">&times;</button>
+        <h2 id="treasure-title">&#128176; Ajouter au trésor</h2>
+        <p class="auth-copy">Ajoute uniquement un gain de CO, sans victoire ni déroute.</p>
+        <label>Gain de CO
+          <input id="treasure-gain" type="number" min="0" value="0" />
+        </label>
+        <button class="button primary" type="button" id="treasure-save">Ajouter au trésor</button>
+      </div>
+    </div>
+
+    <div class="equipment-modal" id="trait-modal" hidden>
+      <div class="equipment-dialog" role="dialog" aria-modal="true" aria-labelledby="trait-title">
+        <button class="auth-close" type="button" id="trait-close" aria-label="Fermer">&times;</button>
+        <h2 id="trait-title">Ajouter</h2>
+        <p class="auth-copy" id="trait-target">Choisis une unité.</p>
+        <label id="trait-catalog-wrap">Compétence proposée
+          <select id="trait-catalog"></select>
+        </label>
+        <label>Titre du badge
+          <input id="trait-name" type="text" placeholder="Ex : Saut, Boule de feu, Dur à cuire" />
+        </label>
+        <label id="trait-difficulty-wrap">Difficulté
+          <input id="trait-difficulty" type="text" placeholder="Ex : 7, 8, Auto." />
+        </label>
+        <label>Texte personnalisé
+          <textarea id="trait-effect" placeholder="Effet, portée, Force, bonus, règle maison..."></textarea>
+        </label>
+        <button class="button primary" type="button" id="trait-save">Ajouter</button>
+      </div>
+    </div>
+
+    <footer>
+      <p>HeroCorp - hub de projets personnel.</p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js?v=20260719-14"></script>
+    <script src="script.js?v=20260719-14"></script>
+    <script src="roster.js?v=20260719-14"></script>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

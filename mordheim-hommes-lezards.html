@@ -4,18 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Hommes-l&eacute;zards - HeroCorp</title>
-    <link rel="stylesheet" href="styles.css?v=20260716-2" />
+    <link rel="stylesheet" href="styles.css?v=20260719-14" />
   </head>
   <body class="dossier-page">
     <header class="topbar">
       <a class="brand" href="index.html" aria-label="HeroCorp accueil">
-        <span class="brand-mark">HC</span>
+        <span class="brand-mark"><img src="herocorp-logo.png" alt="" /></span>
         <span>HeroCorp</span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
         <a href="index.html">Accueil</a>
-        <a href="outils.html">Outils</a>
+        <div class="nav-group"><a class="nav-parent" href="outils.html">Outils</a><div class="dropdown" aria-label="Sous-parties Outils"><a href="outils-des.html">Bo&icirc;te &agrave; d&eacute;s</a><a href="outils-noms.html">G&eacute;n&eacute;rateur de noms</a></div></div>
         <div class="nav-group">
           <a class="nav-parent" href="jeux-role.html">Jeux de r&ocirc;le</a>
           <div class="dropdown" aria-label="Sous-parties Jeux de r&ocirc;le">
@@ -29,9 +29,12 @@
         <div class="nav-group">
           <a class="nav-parent" href="mordheim.html">Mordheim</a>
           <div class="dropdown" aria-label="Sous-parties Mordheim">
-            <a href="mordheim-bande.html">Cr&eacute;er ma bande</a>
             <a href="mordheim-ma-bande.html">Ma bande</a>
+            <a href="mordheim-equipement.html">&Eacute;quipement</a>
             <a href="mordheim-hommes-lezards.html">Hommes-l&eacute;zards</a>
+            <a href="mordheim-bretonniens.html">Bretonniens</a>
+            <a href="mordheim-kermesse-chaos.html">Kermesse du Chaos</a>
+            <a href="mordheim-morts-vivants.html">Morts-vivants</a>
           </div>
         </div>
       </nav>
@@ -46,90 +49,90 @@
         <article id="hommes-lezards" class="lizardmen">
           <header class="dossier-header">
             <div>
-              <h2>Bande d'Hommes-lÃ©zards</h2>
-              <p>Traduction franÃ§aise structurÃ©e du PDF fourni, mise aux couleurs de HeroCorp.</p>
+              <h2>Bande d'Hommes-lézards</h2>
+              <p>Traduction française structurée du PDF fourni, mise aux couleurs de HeroCorp.</p>
             </div>
             <dl class="quick-stats">
               <div><dt>Budget initial</dt><dd>500 couronnes d'or</dd></div>
-              <div><dt>Taille de bande</dt><dd>3 Ã  20 figurines</dd></div>
-              <div><dt>Chef</dt><dd>1 PrÃªtre Skink</dd></div>
+              <div><dt>Taille de bande</dt><dd>3 à 20 figurines</dd></div>
+              <div><dt>Chef</dt><dd>1 Prêtre Skink</dd></div>
             </dl>
           </header>
 
-          <div class="tabs" role="tablist" aria-label="Contenu Hommes-lÃ©zards">
+          <div class="tabs" role="tablist" aria-label="Contenu Hommes-lézards">
             <button class="tab active" type="button" data-panel="histoire">Histoire</button>
-            <button class="tab" type="button" data-panel="regles">RÃ¨gles</button>
+            <button class="tab" type="button" data-panel="regles">Règles</button>
             <button class="tab" type="button" data-panel="recrutement">Recrutement</button>
-            <button class="tab" type="button" data-panel="equipement">Ã‰quipement</button>
+            <button class="tab" type="button" data-panel="equipement">&Eacute;quipement</button>
             <button class="tab" type="button" data-panel="profils">Profils</button>
             <button class="tab" type="button" data-panel="magie">Magie</button>
           </div>
 
           <div class="panel active" id="panel-histoire">
             <h3>Histoire</h3>
-            <p>Les Hommes-lÃ©zards, ainsi que leurs maÃ®tres batraciens et massifs, les Slanns, furent autrefois les serviteurs des divins Anciens. Depuis la grande catastrophe et le dÃ©part des Anciens, ils observent aussi fidÃ¨lement que possible les rituels et les plans laissÃ©s par leurs crÃ©ateurs. Mais la paix tranquille de ce peuple autrefois cachÃ© a Ã©tÃ© brisÃ©e par l'arrivÃ©e des redoutÃ©s Peaux-sÃ¨ches.</p>
-            <p>De nombreuses citÃ©s-temples ont Ã©tÃ© pillÃ©es par des explorateurs humains et par d'autres races plus sinistres. Le pillage continue, car toujours plus d'aventuriers atteignent les cÃ´tes de Lustrie, attirÃ©s par les rÃ©cits de tavernes parlant de citÃ©s pleines d'or.</p>
-            <p>Les citÃ©s-temples en ruine de Huatl, Tlax et Xahutec sont les plus souvent attaquÃ©es Ã  cause de leur proximitÃ© avec la cÃ´te. Ces derniÃ¨res annÃ©es, des explorateurs norses, elfes et tilÃ©ens sont venus chercher trÃ©sors et savoirs occultes. Face Ã  ces intrus, les Hommes-lÃ©zards indigÃ¨nes luttent pour conserver ce qui leur revient de droit.</p>
-            <p>Des bandes de guerre composÃ©es de Skinks et de Saurus freinent le flot des pilleurs grÃ¢ce Ã  des attaques de guÃ©rilla, rapides et brutales. Les plages, la jungle et certaines parties des citÃ©s en ruine abritent ainsi de petits groupes de dÃ©fenseurs isolÃ©s, dressÃ©s contre les ravages des Peaux-sÃ¨ches.</p>
-            <p>Les ruines ne sont pas seulement gardÃ©es par les Hommes-lÃ©zards. Elles sont aussi protÃ©gÃ©es par une variÃ©tÃ© infernale de piÃ¨ges et de labyrinthes souterrains qui font tourner les voleurs en rond. Les pillards doivent donc camper hors des ruines pendant qu'ils explorent les profondeurs des temples et tentent de survivre Ã  leurs dÃ©fenses.</p>
+            <p>Les Hommes-lézards, ainsi que leurs maîtres batraciens et massifs, les Slanns, furent autrefois les serviteurs des divins Anciens. Depuis la grande catastrophe et le départ des Anciens, ils observent aussi fidèlement que possible les rituels et les plans laissés par leurs créateurs. Mais la paix tranquille de ce peuple autrefois caché a été brisée par l'arrivée des redoutés Peaux-sèches.</p>
+            <p>De nombreuses cités-temples ont été pillées par des explorateurs humains et par d'autres races plus sinistres. Le pillage continue, car toujours plus d'aventuriers atteignent les côtes de Lustrie, attirés par les récits de tavernes parlant de cités pleines d'or.</p>
+            <p>Les cités-temples en ruine de Huatl, Tlax et Xahutec sont les plus souvent attaquées à cause de leur proximité avec la côte. Ces dernières années, des explorateurs norses, elfes et tiléens sont venus chercher trésors et savoirs occultes. Face à ces intrus, les Hommes-lézards indigènes luttent pour conserver ce qui leur revient de droit.</p>
+            <p>Des bandes de guerre composées de Skinks et de Saurus freinent le flot des pilleurs grâce à des attaques de guérilla, rapides et brutales. Les plages, la jungle et certaines parties des cités en ruine abritent ainsi de petits groupes de défenseurs isolés, dressés contre les ravages des Peaux-sèches.</p>
+            <p>Les ruines ne sont pas seulement gardées par les Hommes-lézards. Elles sont aussi protégées par une variété infernale de pièges et de labyrinthes souterrains qui font tourner les voleurs en rond. Les pillards doivent donc camper hors des ruines pendant qu'ils explorent les profondeurs des temples et tentent de survivre à leurs défenses.</p>
           </div>
 
           <div class="panel" id="panel-regles">
-            <h3>RÃ¨gles spÃ©ciales</h3>
+            <h3>Règles spéciales</h3>
             <div class="rules-grid">
-              <article><h4>Peau Ã©cailleuse</h4><p>Tous les Hommes-lÃ©zards possÃ¨dent une sauvegarde naturelle grÃ¢ce Ã  leurs Ã©paisses Ã©cailles. Les Saurus ont une sauvegarde de 5+ et les Skinks de 6+. Cette sauvegarde ne peut pas Ãªtre modifiÃ©e au-delÃ  de 6 par les modificateurs de Force, mais tout rÃ©sultat Â« pas de sauvegarde Â» sur le tableau des blessures annule cette sauvegarde de 6+. Une armure lÃ©gÃ¨re ajoute +1 Ã  la sauvegarde, tout comme un bouclier.</p></article>
-              <article><h4>Armure</h4><p>L'armure est rare chez les Hommes-lÃ©zards. Le coÃ»t d'une armure lÃ©gÃ¨re est toujours de 50 couronnes d'or, mÃªme lorsqu'elle est achetÃ©e depuis la liste d'Ã©quipement.</p></article>
-              <article><h4>Attaque de morsure</h4><p>Les Saurus possÃ¨dent une puissante attaque de morsure. Elle utilise leur propre Force pour blesser et ne subit pas de pÃ©nalitÃ© pour absence d'arme. La morsure frappe toujours en dernier, quelle que soit la charge ou l'arme utilisÃ©e, mÃªme aprÃ¨s les armes Ã  deux mains.</p></article>
-              <article><h4>Sang-froid</h4><p>Les Hommes-lÃ©zards rÃ©agissent lentement Ã  la psychologie. Lors d'un test de psychologie ou de dÃ©route, ils lancent 3D6 et gardent les deux plus bas. Une bande d'Hommes-lÃ©zards ne peut jamais utiliser le Commandement d'un Saurus ou d'un Kroxigor pour un test de dÃ©route.</p></article>
-              <article><h4>Aquatique</h4><p>Les Skinks traversent les terrains aquatiques sans pÃ©nalitÃ© et comptent comme Ã©tant Ã  couvert lorsqu'ils sont dans l'eau.</p></article>
-              <article><h4>NÃ© dans la jungle</h4><p>Tous les Skinks traversent les terrains de jungle sans pÃ©nalitÃ©.</p></article>
-              <article><h4>RaretÃ© des Saurus</h4><p>Les prÃªtres-mages Slanns n'incluraient jamais plus de Braves Saurus que de Braves Skinks dans une bande. Tu ne peux donc jamais avoir plus de Braves Saurus que de Braves Skinks.</p></article>
+              <article><h4>Peau écailleuse</h4><p>Tous les Hommes-lézards possèdent une sauvegarde naturelle grâce à leurs épaisses écailles. Les Saurus ont une sauvegarde de 5+ et les Skinks de 6+. Cette sauvegarde ne peut pas être modifiée au-delà de 6 par les modificateurs de Force, mais tout résultat « pas de sauvegarde » sur le tableau des blessures annule cette sauvegarde de 6+. Une armure légère ajoute +1 à la sauvegarde, tout comme un bouclier.</p></article>
+              <article><h4>Armure</h4><p>L'armure est rare chez les Hommes-lézards. Le coût d'une armure légère est toujours de 50 couronnes d'or, même lorsqu'elle est achetée depuis la liste d'équipement.</p></article>
+              <article><h4>Attaque de morsure</h4><p>Les Saurus possèdent une puissante attaque de morsure. Elle utilise leur propre Force pour blesser et ne subit pas de pénalité pour absence d'arme. La morsure frappe toujours en dernier, quelle que soit la charge ou l'arme utilisée, même après les armes à deux mains.</p></article>
+              <article><h4>Sang-froid</h4><p>Les Hommes-lézards réagissent lentement à la psychologie. Lors d'un test de psychologie ou de déroute, ils lancent 3D6 et gardent les deux plus bas. Une bande d'Hommes-lézards ne peut jamais utiliser le Commandement d'un Saurus ou d'un Kroxigor pour un test de déroute.</p></article>
+              <article><h4>Aquatique</h4><p>Les Skinks traversent les terrains aquatiques sans pénalité et comptent comme étant à couvert lorsqu'ils sont dans l'eau.</p></article>
+              <article><h4>Né dans la jungle</h4><p>Tous les Skinks traversent les terrains de jungle sans pénalité.</p></article>
+              <article><h4>Rareté des Saurus</h4><p>Les prêtres-mages Slanns n'incluraient jamais plus de Braves Saurus que de Braves Skinks dans une bande. Tu ne peux donc jamais avoir plus de Braves Saurus que de Braves Skinks.</p></article>
             </div>
 
-            <h3>Marques sacrÃ©es</h3>
-            <p>De nombreux guerriers Skinks et Saurus naissent avec des marques ou mutations distinctives. Ils sont vus comme bÃ©nis par les dieux et deviennent souvent des chefs. Un HÃ©ros ne peut possÃ©der qu'une seule Marque sacrÃ©e, achetÃ©e uniquement au recrutement.</p>
+            <h3>Marques sacrées</h3>
+            <p>De nombreux guerriers Skinks et Saurus naissent avec des marques ou mutations distinctives. Ils sont vus comme bénis par les dieux et deviennent souvent des chefs. Un Héros ne peut posséder qu'une seule Marque sacrée, achetée uniquement au recrutement.</p>
             <div class="rules-grid">
-              <article><h4>MÃ¢choires dÃ©mesurÃ©es, 40 co</h4><p>RÃ©servÃ© aux Saurus. Le HÃ©ros effectue son attaque de morsure avec +1 en Force.</p></article>
-              <article><h4>Glandes Ã  poison, 40 co</h4><p>RÃ©servÃ© aux Skinks. Le Skink peut attaquer avec ses dents au lieu de ses armes. Ces attaques fonctionnent comme une morsure de Saurus, avec un modificateur de sauvegarde de +1 quelle que soit la Force du Skink. Ajoute aussi +1 au jet sur le tableau des blessures.</p></article>
-              <article><h4>Marque des Anciens, 50 co</h4><p>La plus grande marque qu'un Homme-lÃ©zard puisse recevoir. Une fois par bataille, le HÃ©ros peut transformer l'un de ses jets ratÃ©s en rÃ©ussite, uniquement pour une action qu'il effectue lui-mÃªme. Cela peut Ãªtre utilisÃ© sur un test de dÃ©route ratÃ©.</p></article>
+              <article><h4>Mâchoires démesurées, 40 co</h4><p>Réservé aux Saurus. Le Héros effectue son attaque de morsure avec +1 en Force.</p></article>
+              <article><h4>Glandes à poison, 40 co</h4><p>Réservé aux Skinks. Le Skink peut attaquer avec ses dents au lieu de ses armes. Ces attaques fonctionnent comme une morsure de Saurus, avec un modificateur de sauvegarde de +1 quelle que soit la Force du Skink. Ajoute aussi +1 au jet sur le tableau des blessures.</p></article>
+              <article><h4>Marque des Anciens, 50 co</h4><p>La plus grande marque qu'un Homme-lézard puisse recevoir. Une fois par bataille, le Héros peut transformer l'un de ses jets ratés en réussite, uniquement pour une action qu'il effectue lui-même. Cela peut être utilisé sur un test de déroute raté.</p></article>
             </div>
 
-            <h3>CompÃ©tences spÃ©ciales</h3>
+            <h3>Compétences spéciales</h3>
             <div class="rules-grid">
-              <article><h4>Infiltration, Skinks uniquement</h4><p>Le HÃ©ros peut Ãªtre dÃ©ployÃ© n'importe oÃ¹ sur la table, mais pas Ã  moins de 12 pouces d'un ennemi. Il commence la partie cachÃ©.</p></article>
-              <article><h4>Grand chasseur, Skinks uniquement</h4><p>Le Grand CrÃªte Skink tire le meilleur parti des couverts. Si le Skink est Ã  couvert, l'ennemi subit un -1 supplÃ©mentaire pour le toucher, soit -2 au total.</p></article>
-              <article><h4>Restrictions Saurus</h4><p>Les Saurus ne peuvent jamais recevoir de compÃ©tences AcadÃ©miques et ne peuvent jamais utiliser d'armes de tir.</p></article>
-              <article><h4>Rugissement de bataille</h4><p>Le rugissement du Saurus est si assourdissant que les ennemis en contact socle Ã  socle subissent -1 pour toucher lors du premier round de combat.</p></article>
-              <article><h4>Cuir endurci</h4><p>AprÃ¨s des annÃ©es de bataille, la peau du Saurus est devenue si dure qu'il n'est mis hors de combat que sur 6+.</p></article>
+              <article><h4>Infiltration, Skinks uniquement</h4><p>Le Héros peut être déployé n'importe où sur la table, mais pas à moins de 12 pouces d'un ennemi. Il commence la partie caché.</p></article>
+              <article><h4>Grand chasseur, Skinks uniquement</h4><p>Le Grand Crête Skink tire le meilleur parti des couverts. Si le Skink est à couvert, l'ennemi subit un -1 supplémentaire pour le toucher, soit -2 au total.</p></article>
+              <article><h4>Restrictions Saurus</h4><p>Les Saurus ne peuvent jamais recevoir de compétences Académiques et ne peuvent jamais utiliser d'armes de tir.</p></article>
+              <article><h4>Rugissement de bataille</h4><p>Le rugissement du Saurus est si assourdissant que les ennemis en contact socle à socle subissent -1 pour toucher lors du premier round de combat.</p></article>
+              <article><h4>Cuir endurci</h4><p>Après des années de bataille, la peau du Saurus est devenue si dure qu'il n'est mis hors de combat que sur 6+.</p></article>
             </div>
           </div>
 
           <div class="panel" id="panel-recrutement">
             <h3>Choix des guerriers</h3>
-            <p>Une bande d'Hommes-lÃ©zards doit comprendre au moins trois figurines. Tu disposes de 500 couronnes d'or, ou l'Ã©quivalent Homme-lÃ©zard, pour recruter ta bande initiale. La bande ne peut jamais dÃ©passer 20 guerriers.</p>
+            <p>Une bande d'Hommes-lézards doit comprendre au moins trois figurines. Tu disposes de 500 couronnes d'or, ou l'équivalent Homme-lézard, pour recruter ta bande initiale. La bande ne peut jamais dépasser 20 guerriers.</p>
             <table>
-              <thead><tr><th>EntrÃ©e</th><th>Limite</th><th>RÃ¨gle de recrutement</th></tr></thead>
+              <thead><tr><th>Entrée</th><th>Limite</th><th>Règle de recrutement</th></tr></thead>
               <tbody>
-                <tr><td>PrÃªtre Skink</td><td>1 obligatoire</td><td>La bande doit avoir un PrÃªtre Skink pour la mener, ni plus ni moins.</td></tr>
+                <tr><td>Prêtre Skink</td><td>1 obligatoire</td><td>La bande doit avoir un Prêtre Skink pour la mener, ni plus ni moins.</td></tr>
                 <tr><td>Guerrier Totem Saurus</td><td>0-1</td><td>La bande peut inclure un Guerrier Totem Saurus.</td></tr>
-                <tr><td>Grands CrÃªtes Skinks</td><td>0-2</td><td>La bande peut inclure jusqu'Ã  deux Grands CrÃªtes Skinks.</td></tr>
-                <tr><td>Braves Skinks</td><td>IllimitÃ©</td><td>La bande peut inclure n'importe quel nombre de Braves Skinks.</td></tr>
-                <tr><td>Braves Saurus</td><td>0-4</td><td>La bande peut inclure jusqu'Ã  quatre Braves Saurus.</td></tr>
+                <tr><td>Grands Crêtes Skinks</td><td>0-2</td><td>La bande peut inclure jusqu'à deux Grands Crêtes Skinks.</td></tr>
+                <tr><td>Braves Skinks</td><td>Illimité</td><td>La bande peut inclure n'importe quel nombre de Braves Skinks.</td></tr>
+                <tr><td>Braves Saurus</td><td>0-4</td><td>La bande peut inclure jusqu'à quatre Braves Saurus.</td></tr>
                 <tr><td>Kroxigor</td><td>0-1</td><td>La bande peut inclure un seul Kroxigor.</td></tr>
               </tbody>
             </table>
-            <h3>ExpÃ©rience de dÃ©part</h3>
+            <h3>Expérience de départ</h3>
             <table>
-              <thead><tr><th>Figurine</th><th>ExpÃ©rience</th></tr></thead>
+              <thead><tr><th>Figurine</th><th>Expérience</th></tr></thead>
               <tbody>
-                <tr><td>PrÃªtre Skink</td><td>20</td></tr>
+                <tr><td>Prêtre Skink</td><td>20</td></tr>
                 <tr><td>Guerrier Totem Saurus</td><td>11</td></tr>
-                <tr><td>Grand CrÃªte Skink</td><td>8</td></tr>
+                <tr><td>Grand Crête Skink</td><td>8</td></tr>
                 <tr><td>Hommes de main</td><td>0</td></tr>
               </tbody>
             </table>
-            <h3>CaractÃ©ristiques maximales</h3>
-            <p>Les caractÃ©ristiques des Hommes-lÃ©zards ne peuvent pas dÃ©passer les limites indiquÃ©es ci-dessous. Si une caractÃ©ristique est dÃ©jÃ  Ã  son maximum, prends l'autre option ou relance si une seule caractÃ©ristique peut Ãªtre augmentÃ©e. Si les deux sont dÃ©jÃ  au maximum, augmente n'importe quelle autre caractÃ©ristique de +1. Les hommes de main ne peuvent ajouter que +1 Ã  une caractÃ©ristique.</p>
+            <h3>Caractéristiques maximales</h3>
+            <p>Les caractéristiques des Hommes-lézards ne peuvent pas dépasser les limites indiquées ci-dessous. Si une caractéristique est déjà à son maximum, prends l'autre option ou relance si une seule caractéristique peut être augmentée. Si les deux sont déjà au maximum, augmente n'importe quelle autre caractéristique de +1. Les hommes de main ne peuvent ajouter que +1 à une caractéristique.</p>
             <table>
               <thead><tr><th>Profil</th><th>M</th><th>CC</th><th>CT</th><th>F</th><th>E</th><th>PV</th><th>I</th><th>A</th><th>Cd</th></tr></thead>
               <tbody>
@@ -140,47 +143,47 @@
           </div>
 
           <div class="panel" id="panel-equipement">
-            <h3>Ã‰quipement spÃ©cial</h3>
+            <h3>Équipement spécial</h3>
             <div class="rules-grid">
-              <article><h4>Sarbacane, 25 co</h4><p>DisponibilitÃ© : Rare 7, Hommes-lÃ©zards et Gobelins des forÃªts uniquement. Voir le livre de rÃ¨gles de Mordheim, page 92, pour les rÃ¨gles complÃ¨tes.</p></article>
-              <article><h4>Bolas, 5 co</h4><p>DisponibilitÃ© : Commun, Hommes-lÃ©zards uniquement. Trois boules de bronze reliÃ©es par des cordes, utilisÃ©es comme une fronde. PortÃ©e 16 pouces, utilisable une seule fois par bataille, automatiquement rÃ©cupÃ©rÃ©es aprÃ¨s la bataille.</p><p><strong>Dangereux :</strong> sur un 1 naturel pour toucher, le porteur se frappe lui-mÃªme avec une touche de Force 3. <strong>Entrave :</strong> une figurine touchÃ©e n'est pas blessÃ©e, mais ses jambes sont prises. Elle ne peut plus se dÃ©placer et subit -2 en CC au corps Ã  corps. Elle peut tirer normalement et se libÃ¨re sur 4+ pendant sa phase de rÃ©cupÃ©ration.</p></article>
-              <article><h4>Javelot, 10 co</h4><p>DisponibilitÃ© : Commun. Arme de jet utilisÃ©e par les jeunes guerriers norses, les chasseurs Skinks et les Gobelins des forÃªts. PortÃ©e 8 pouces, Force de l'utilisateur, arme de jet. Les javelots ne subissent pas les pÃ©nalitÃ©s de portÃ©e ou de mouvement, car ils sont parfaitement Ã©quilibrÃ©s.</p></article>
-              <article><h4>Armes empoisonnÃ©es</h4><p>Les HÃ©ros Skinks peuvent acheter du Venin noir pour 20 co et du Lotus noir pour 10 co. Ces objets sont communs pour eux, mais ne peuvent Ãªtre utilisÃ©s que sur des armes de tir. Les Saurus peuvent acheter ces poisons pour leurs armes de corps Ã  corps en suivant normalement le tableau de commerce.</p><p>Les hommes de main Skinks peuvent acheter du Venin reptilien pour leurs armes de tir Ã  5 co par arme. Il ajoute +1 Ã  la Force de l'arme, sans donner le modificateur de sauvegarde de -1. Il ne dure qu'une bataille et tout le groupe d'hommes de main doit Ãªtre Ã©quipÃ© de la mÃªme maniÃ¨re.</p></article>
+              <article><h4>Sarbacane, 25 co</h4><p>Disponibilité : Rare 7, Hommes-lézards et Gobelins des forêts uniquement. Voir le livre de règles de Mordheim, page 92, pour les règles complètes.</p></article>
+              <article><h4>Bolas, 5 co</h4><p>Disponibilité : Commun, Hommes-lézards uniquement. Trois boules de bronze reliées par des cordes, utilisées comme une fronde. Portée 16 pouces, utilisable une seule fois par bataille, automatiquement récupérées après la bataille.</p><p><strong>Dangereux :</strong> sur un 1 naturel pour toucher, le porteur se frappe lui-même avec une touche de Force 3. <strong>Entrave :</strong> une figurine touchée n'est pas blessée, mais ses jambes sont prises. Elle ne peut plus se déplacer et subit -2 en CC au corps à corps. Elle peut tirer normalement et se libère sur 4+ pendant sa phase de récupération.</p></article>
+              <article><h4>Javelot, 10 co</h4><p>Disponibilité : Commun. Arme de jet utilisée par les jeunes guerriers norses, les chasseurs Skinks et les Gobelins des forêts. Portée 8 pouces, Force de l'utilisateur, arme de jet. Les javelots ne subissent pas les pénalités de portée ou de mouvement, car ils sont parfaitement équilibrés.</p></article>
+              <article><h4>Armes empoisonnées</h4><p>Les Héros Skinks peuvent acheter du Venin noir pour 20 co et du Lotus noir pour 10 co. Ces objets sont communs pour eux, mais ne peuvent être utilisés que sur des armes de tir. Les Saurus peuvent acheter ces poisons pour leurs armes de corps à corps en suivant normalement le tableau de commerce.</p><p>Les hommes de main Skinks peuvent acheter du Venin reptilien pour leurs armes de tir à 5 co par arme. Il ajoute +1 à la Force de l'arme, sans donner le modificateur de sauvegarde de -1. Il ne dure qu'une bataille et tout le groupe d'hommes de main doit être équipé de la même manière.</p></article>
             </div>
 
-            <h3>Liste d'Ã©quipement Saurus</h3>
+            <h3>Liste d'équipement Saurus</h3>
             <table>
-              <thead><tr><th>CatÃ©gorie</th><th>Ã‰quipement</th><th>CoÃ»t</th></tr></thead>
+              <thead><tr><th>Catégorie</th><th>&Eacute;quipement</th><th>Coût</th></tr></thead>
               <tbody>
-                <tr><td>Corps Ã  corps</td><td>Dague</td><td>1re gratuite / 2 co</td></tr>
-                <tr><td>Corps Ã  corps</td><td>Hache de pierre, compte comme gourdin</td><td>3 co</td></tr>
-                <tr><td>Corps Ã  corps</td><td>Hache</td><td>5 co</td></tr>
-                <tr><td>Corps Ã  corps</td><td>Ã‰pÃ©e</td><td>10 co</td></tr>
-                <tr><td>Corps Ã  corps</td><td>Arme Ã  deux mains</td><td>15 co</td></tr>
-                <tr><td>Corps Ã  corps</td><td>Lance</td><td>10 co</td></tr>
-                <tr><td>Corps Ã  corps</td><td>Hallebarde</td><td>10 co</td></tr>
+                <tr><td>Corps à corps</td><td>Dague</td><td>1re gratuite / 2 co</td></tr>
+                <tr><td>Corps à corps</td><td>Hache de pierre, compte comme gourdin</td><td>3 co</td></tr>
+                <tr><td>Corps à corps</td><td>Hache</td><td>5 co</td></tr>
+                <tr><td>Corps à corps</td><td>Épée</td><td>10 co</td></tr>
+                <tr><td>Corps à corps</td><td>Arme à deux mains</td><td>15 co</td></tr>
+                <tr><td>Corps à corps</td><td>Lance</td><td>10 co</td></tr>
+                <tr><td>Corps à corps</td><td>Hallebarde</td><td>10 co</td></tr>
                 <tr><td>Tir</td><td>Aucune</td><td>-</td></tr>
                 <tr><td>Armure</td><td>Casque d'os</td><td>10 co</td></tr>
-                <tr><td>Armure</td><td>Armure lÃ©gÃ¨re</td><td>50 co</td></tr>
+                <tr><td>Armure</td><td>Armure légère</td><td>50 co</td></tr>
                 <tr><td>Armure</td><td>Bouclier</td><td>5 co</td></tr>
               </tbody>
             </table>
 
-            <h3>Liste d'Ã©quipement Skinks</h3>
+            <h3>Liste d'équipement Skinks</h3>
             <table>
-              <thead><tr><th>CatÃ©gorie</th><th>Ã‰quipement</th><th>CoÃ»t</th></tr></thead>
+              <thead><tr><th>Catégorie</th><th>&Eacute;quipement</th><th>Coût</th></tr></thead>
               <tbody>
-                <tr><td>Corps Ã  corps</td><td>Dague</td><td>1re gratuite / 2 co</td></tr>
-                <tr><td>Corps Ã  corps</td><td>Hache de pierre, compte comme gourdin</td><td>3 co</td></tr>
-                <tr><td>Corps Ã  corps</td><td>Hache</td><td>5 co</td></tr>
-                <tr><td>Corps Ã  corps</td><td>Ã‰pÃ©e, HÃ©ros uniquement</td><td>10 co</td></tr>
-                <tr><td>Corps Ã  corps</td><td>Lance</td><td>10 co</td></tr>
+                <tr><td>Corps à corps</td><td>Dague</td><td>1re gratuite / 2 co</td></tr>
+                <tr><td>Corps à corps</td><td>Hache de pierre, compte comme gourdin</td><td>3 co</td></tr>
+                <tr><td>Corps à corps</td><td>Hache</td><td>5 co</td></tr>
+                <tr><td>Corps à corps</td><td>Épée, Héros uniquement</td><td>10 co</td></tr>
+                <tr><td>Corps à corps</td><td>Lance</td><td>10 co</td></tr>
                 <tr><td>Tir</td><td>Arc court</td><td>5 co</td></tr>
                 <tr><td>Tir</td><td>Bolas</td><td>5 co</td></tr>
                 <tr><td>Tir</td><td>Javelot</td><td>10 co</td></tr>
                 <tr><td>Tir</td><td>Couteaux de lancer</td><td>15 co</td></tr>
                 <tr><td>Tir</td><td>Sarbacane</td><td>25 co</td></tr>
-                <tr><td>Armure</td><td>Casque d'os, PrÃªtre Skink uniquement</td><td>10 co</td></tr>
+                <tr><td>Armure</td><td>Casque d'os, Prêtre Skink uniquement</td><td>10 co</td></tr>
                 <tr><td>Armure</td><td>Targe</td><td>5 co</td></tr>
                 <tr><td>Armure</td><td>Bouclier</td><td>5 co</td></tr>
               </tbody>
@@ -188,25 +191,25 @@
           </div>
 
           <div class="panel" id="panel-profils">
-            <h3>HÃ©ros</h3>
+            <h3>Héros</h3>
             <div class="profile-grid">
               <article class="profile-card">
-                <h4>1 PrÃªtre Skink, 60 co</h4>
-                <p>Chef choisi pour sa fiabilitÃ©, chargÃ© d'observer les pilleurs Peaux-sÃ¨ches et de dÃ©cider quand attaquer s'ils approchent trop d'une chambre cachÃ©e. Les prÃªtres se reconnaissent aux symboles mystiques peints sur leur peau, comme les serpents ailÃ©s de Chotec ou les tatouages de serpent de Sotek.</p>
+                <h4>1 Prêtre Skink, 60 co</h4>
+                <p>Chef choisi pour sa fiabilité, chargé d'observer les pilleurs Peaux-sèches et de décider quand attaquer s'ils approchent trop d'une chambre cachée. Les prêtres se reconnaissent aux symboles mystiques peints sur leur peau, comme les serpents ailés de Chotec ou les tatouages de serpent de Sotek.</p>
                 <table><tbody><tr><th>M</th><th>CC</th><th>CT</th><th>F</th><th>E</th><th>PV</th><th>I</th><th>A</th><th>Cd</th></tr><tr><td>6</td><td>3</td><td>4</td><td>3</td><td>3</td><td>1</td><td>5</td><td>1</td><td>7</td></tr></tbody></table>
-                <p><strong>Armes/armure :</strong> liste d'Ã©quipement Skinks. <strong>Chef :</strong> les Hommes-lÃ©zards Ã  6 pouces peuvent utiliser son Commandement. S'il meurt, un nouveau PrÃªtre Skink peut Ãªtre recrutÃ©, mais la bande doit jouer au moins une partie sans chef. <strong>Sorcier :</strong> utilise la magie des Hommes-lÃ©zards.</p>
+                <p><strong>Armes/armure :</strong> liste d'équipement Skinks. <strong>Chef :</strong> les Hommes-lézards à 6 pouces peuvent utiliser son Commandement. S'il meurt, un nouveau Prêtre Skink peut être recruté, mais la bande doit jouer au moins une partie sans chef. <strong>Sorcier :</strong> utilise la magie des Hommes-lézards.</p>
               </article>
               <article class="profile-card">
                 <h4>0-1 Guerrier Totem Saurus, 60 co</h4>
-                <p>Quand un Saurus a tuÃ© vingt ennemis, il est acceptÃ© dans l'un des trois Totems guerriers : Aigle, Jaguar ou Alligator. Il doit ensuite tuer l'animal de son Totem pour prouver sa valeur avant d'Ãªtre recrutÃ© par les PrÃªtres Skinks.</p>
+                <p>Quand un Saurus a tué vingt ennemis, il est accepté dans l'un des trois Totems guerriers : Aigle, Jaguar ou Alligator. Il doit ensuite tuer l'animal de son Totem pour prouver sa valeur avant d'être recruté par les Prêtres Skinks.</p>
                 <table><tbody><tr><th>M</th><th>CC</th><th>CT</th><th>F</th><th>E</th><th>PV</th><th>I</th><th>A</th><th>Cd</th></tr><tr><td>4</td><td>4</td><td>0</td><td>4</td><td>4</td><td>1</td><td>2</td><td>1+1</td><td>8</td></tr></tbody></table>
-                <p><strong>Armes/armure :</strong> liste d'Ã©quipement Saurus.</p>
+                <p><strong>Armes/armure :</strong> liste d'équipement Saurus.</p>
               </article>
               <article class="profile-card">
-                <h4>0-2 Grands CrÃªtes Skinks, 30 co</h4>
-                <p>Chefs de nombreuses bandes de raid, experts en reconnaissance, pistage, embuscade et escarmouche. Leur peau variÃ©e, les feuilles et la boue les aident Ã  se fondre dans la jungle. Ils signalent l'arrivÃ©e des navires et couvrent les retraites par des volÃ©es de flÃ¨ches ou de javelots.</p>
+                <h4>0-2 Grands Crêtes Skinks, 30 co</h4>
+                <p>Chefs de nombreuses bandes de raid, experts en reconnaissance, pistage, embuscade et escarmouche. Leur peau variée, les feuilles et la boue les aident à se fondre dans la jungle. Ils signalent l'arrivée des navires et couvrent les retraites par des volées de flèches ou de javelots.</p>
                 <table><tbody><tr><th>M</th><th>CC</th><th>CT</th><th>F</th><th>E</th><th>PV</th><th>I</th><th>A</th><th>Cd</th></tr><tr><td>6</td><td>3</td><td>3</td><td>3</td><td>2</td><td>1</td><td>4</td><td>1</td><td>7</td></tr></tbody></table>
-                <p><strong>Armes/armure :</strong> liste d'Ã©quipement Skinks.</p>
+                <p><strong>Armes/armure :</strong> liste d'équipement Skinks.</p>
               </article>
             </div>
 
@@ -214,35 +217,35 @@
             <div class="profile-grid">
               <article class="profile-card">
                 <h4>Braves Skinks, 20 co</h4>
-                <p>Rapides, agiles et intelligents, ils vivent dans les jungles et marais profonds de Lustrie. Ils manquent de la brutalitÃ© des Saurus, mais excellent dans les tirs de flÃ¨ches ou de javelots. Leur moral oscille entre audace tÃ©mÃ©raire et panique soudaine, peut-Ãªtre Ã  cause de leur mÃ©moire trÃ¨s courte.</p>
+                <p>Rapides, agiles et intelligents, ils vivent dans les jungles et marais profonds de Lustrie. Ils manquent de la brutalité des Saurus, mais excellent dans les tirs de flèches ou de javelots. Leur moral oscille entre audace téméraire et panique soudaine, peut-être à cause de leur mémoire très courte.</p>
                 <table><tbody><tr><th>M</th><th>CC</th><th>CT</th><th>F</th><th>E</th><th>PV</th><th>I</th><th>A</th><th>Cd</th></tr><tr><td>6</td><td>2</td><td>3</td><td>3</td><td>2</td><td>1</td><td>4</td><td>1</td><td>6</td></tr></tbody></table>
-                <p><strong>Armes/armure :</strong> liste d'Ã©quipement Skinks.</p>
+                <p><strong>Armes/armure :</strong> liste d'équipement Skinks.</p>
               </article>
               <article class="profile-card">
                 <h4>0-4 Braves Saurus, 40 co</h4>
-                <p>Leur peau Ã©paisse, cornÃ©e et Ã©cailleuse agit comme une armure naturelle. Ils comprennent des ordres clairs et simples, font d'excellents guerriers, mais sont peu douÃ©s pour le reste. TrÃ¨s obstinÃ©s et fÃ©roces, ils lacÃ¨rent l'ennemi jusqu'Ã  ce que celui-ci tombe.</p>
+                <p>Leur peau épaisse, cornée et écailleuse agit comme une armure naturelle. Ils comprennent des ordres clairs et simples, font d'excellents guerriers, mais sont peu doués pour le reste. Très obstinés et féroces, ils lacèrent l'ennemi jusqu'à ce que celui-ci tombe.</p>
                 <table><tbody><tr><th>M</th><th>CC</th><th>CT</th><th>F</th><th>E</th><th>PV</th><th>I</th><th>A</th><th>Cd</th></tr><tr><td>4</td><td>3</td><td>0</td><td>4</td><td>4</td><td>1</td><td>1</td><td>1+1</td><td>7</td></tr></tbody></table>
-                <p><strong>Armes/armure :</strong> liste d'Ã©quipement Saurus.</p>
+                <p><strong>Armes/armure :</strong> liste d'équipement Saurus.</p>
               </article>
               <article class="profile-card">
                 <h4>0-1 Kroxigor, 200 co</h4>
-                <p>Semblables aux Saurus, mais beaucoup plus grands et puissants. Peu intelligents, leur langage se limite Ã  un rugissement glaÃ§ant. Ils servent surtout aux travaux lourds et doivent Ãªtre poussÃ©s au travail par les Skinks.</p>
+                <p>Semblables aux Saurus, mais beaucoup plus grands et puissants. Peu intelligents, leur langage se limite à un rugissement glaçant. Ils servent surtout aux travaux lourds et doivent être poussés au travail par les Skinks.</p>
                 <table><tbody><tr><th>M</th><th>CC</th><th>CT</th><th>F</th><th>E</th><th>PV</th><th>I</th><th>A</th><th>Cd</th></tr><tr><td>6</td><td>3</td><td>0</td><td>5</td><td>4</td><td>3</td><td>1</td><td>3</td><td>8</td></tr></tbody></table>
-                <p><strong>Armes/armure :</strong> hallebarde. <strong>Peau Ã©cailleuse :</strong> sauvegarde naturelle de 4+. <strong>Aquatique :</strong> traverse l'eau sans pÃ©nalitÃ© et compte comme Ã  couvert dans l'eau. <strong>Peur :</strong> provoque la Peur. <strong>Grand :</strong> peut Ãªtre pris pour cible mÃªme s'il n'est pas la figurine la plus proche. <strong>Animal :</strong> ne gagne jamais d'expÃ©rience.</p>
+                <p><strong>Armes/armure :</strong> hallebarde. <strong>Peau écailleuse :</strong> sauvegarde naturelle de 4+. <strong>Aquatique :</strong> traverse l'eau sans pénalité et compte comme à couvert dans l'eau. <strong>Peur :</strong> provoque la Peur. <strong>Grand :</strong> peut être pris pour cible même s'il n'est pas la figurine la plus proche. <strong>Animal :</strong> ne gagne jamais d'expérience.</p>
               </article>
             </div>
           </div>
 
           <div class="panel" id="panel-magie">
-            <h3>Magie des Hommes-lÃ©zards</h3>
-            <p>Les sorts des Hommes-lÃ©zards fonctionnent comme les PriÃ¨res de Sigmar et peuvent Ãªtre utilisÃ©s mÃªme si le PrÃªtre Skink porte une armure.</p>
+            <h3>Magie des Hommes-lézards</h3>
+            <p>Les sorts des Hommes-lézards fonctionnent comme les Prières de Sigmar et peuvent être utilisés même si le Prêtre Skink porte une armure.</p>
             <div class="spell-list">
-              <article><h4>1. ColÃ¨re de Chotec, difficultÃ© 8</h4><p>Un Ã©clair tombe du ciel et frappe la figurine ennemie la plus proche Ã  10 pouces du PrÃªtre Skink, infligeant une touche de Force 5. Si la cible porte une armure lÃ©gÃ¨re, lourde, d'Ithilmar ou de Gromril, ajoute +1 Ã  la Force et +1 au jet sur le tableau des blessures.</p></article>
-              <article><h4>2. BÃ©nÃ©diction de Sotek, difficultÃ© 7</h4><p>Le sort peut cibler une figurine Ã  6 pouces du PrÃªtre Skink, ou le PrÃªtre lui-mÃªme. Lance 1D6 : 1-2 donne +1 CT ou +1 pour toucher au corps Ã  corps ; 3-4 donne +1 Endurance ; 5-6 donne +1 Mouvement et +1 Initiative. L'effet reste en jeu jusqu'Ã  ce que le PrÃªtre ou la cible soit sonnÃ© ou hors de combat. Une seule figurine peut Ãªtre affectÃ©e Ã  la fois.</p></article>
-              <article><h4>3. DiscrÃ©tion de Huanchi, difficultÃ© 7</h4><p>Tous les Skinks Ã  6 pouces du PrÃªtre Skink, lui compris, peuvent immÃ©diatement se cacher s'ils sont Ã  couvert. Ils peuvent le faire mÃªme s'ils ont couru pendant la phase de mouvement ou dÃ©jÃ  tirÃ© avec une arme de tir.</p></article>
-              <article><h4>4. Protection des Anciens, difficultÃ© 6</h4><p>Le PrÃªtre Skink et tous les Hommes-lÃ©zards Ã  4 pouces de lui gagnent une sauvegarde de 4+ contre les effets des sorts ou des priÃ¨res. Le sort reste en jeu jusqu'Ã  ce que le PrÃªtre Skink soit mis hors de combat.</p></article>
-              <article><h4>5. Rage de Tinci, difficultÃ© 8</h4><p>Une figurine Homme-lÃ©zard Ã  6 pouces du PrÃªtre Skink, ou le PrÃªtre lui-mÃªme, est prise de rage et suit les rÃ¨gles de FrÃ©nÃ©sie. Elle gagne aussi +1 en Force. Le sort reste en jeu jusqu'Ã  ce que le PrÃªtre ou la cible soit sonnÃ© ou hors de combat. Au dÃ©but de son tour suivant, le PrÃªtre doit rÃ©ussir un test de Commandement pour maintenir le sort. Une seule figurine peut Ãªtre affectÃ©e Ã  la fois, mais le PrÃªtre peut libÃ©rer le sort au dÃ©but de son tour pour tenter de le relancer sur une autre figurine plus tard pendant la phase de tir.</p></article>
-              <article><h4>6. Vitesse d'Itzl, difficultÃ© 7</h4><p>Une figurine Homme-lÃ©zard Ã  6 pouces du PrÃªtre Skink, ou le PrÃªtre lui-mÃªme, peut effectuer un sprint supplÃ©mentaire de 4 pouces maximum. Ce mouvement compte comme une course. Une figurine ne peut pas bouger ainsi si elle a dÃ©jÃ  tirÃ© avec une arme de tir, et elle ne peut pas charger avec ce mouvement supplÃ©mentaire.</p></article>
+              <article><h4>1. Colère de Chotec, difficulté 8</h4><p>Un éclair tombe du ciel et frappe la figurine ennemie la plus proche à 10 pouces du Prêtre Skink, infligeant une touche de Force 5. Si la cible porte une armure légère, lourde, d'Ithilmar ou de Gromril, ajoute +1 à la Force et +1 au jet sur le tableau des blessures.</p></article>
+              <article><h4>2. Bénédiction de Sotek, difficulté 7</h4><p>Le sort peut cibler une figurine à 6 pouces du Prêtre Skink, ou le Prêtre lui-même. Lance 1D6 : 1-2 donne +1 CT ou +1 pour toucher au corps à corps ; 3-4 donne +1 Endurance ; 5-6 donne +1 Mouvement et +1 Initiative. L'effet reste en jeu jusqu'à ce que le Prêtre ou la cible soit sonné ou hors de combat. Une seule figurine peut être affectée à la fois.</p></article>
+              <article><h4>3. Discrétion de Huanchi, difficulté 7</h4><p>Tous les Skinks à 6 pouces du Prêtre Skink, lui compris, peuvent immédiatement se cacher s'ils sont à couvert. Ils peuvent le faire même s'ils ont couru pendant la phase de mouvement ou déjà tiré avec une arme de tir.</p></article>
+              <article><h4>4. Protection des Anciens, difficulté 6</h4><p>Le Prêtre Skink et tous les Hommes-lézards à 4 pouces de lui gagnent une sauvegarde de 4+ contre les effets des sorts ou des prières. Le sort reste en jeu jusqu'à ce que le Prêtre Skink soit mis hors de combat.</p></article>
+              <article><h4>5. Rage de Tinci, difficulté 8</h4><p>Une figurine Homme-lézard à 6 pouces du Prêtre Skink, ou le Prêtre lui-même, est prise de rage et suit les règles de Frénésie. Elle gagne aussi +1 en Force. Le sort reste en jeu jusqu'à ce que le Prêtre ou la cible soit sonné ou hors de combat. Au début de son tour suivant, le Prêtre doit réussir un test de Commandement pour maintenir le sort. Une seule figurine peut être affectée à la fois, mais le Prêtre peut libérer le sort au début de son tour pour tenter de le relancer sur une autre figurine plus tard pendant la phase de tir.</p></article>
+              <article><h4>6. Vitesse d'Itzl, difficulté 7</h4><p>Une figurine Homme-lézard à 6 pouces du Prêtre Skink, ou le Prêtre lui-même, peut effectuer un sprint supplémentaire de 4 pouces maximum. Ce mouvement compte comme une course. Une figurine ne peut pas bouger ainsi si elle a déjà tiré avec une arme de tir, et elle ne peut pas charger avec ce mouvement supplémentaire.</p></article>
             </div>
           </div>
         </article>
@@ -252,10 +255,64 @@
       <p>HeroCorp - hub de projets personnel.</p>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-config.js?v=20260716-2"></script>
-    <script src="script.js?v=20260716-2"></script>
+    <script src="supabase-config.js?v=20260719-14"></script>
+    <script src="script.js?v=20260719-14"></script>
   </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

@@ -4,18 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Mordheim - HeroCorp</title>
-    <link rel="stylesheet" href="styles.css?v=20260716-2" />
+    <link rel="stylesheet" href="styles.css?v=20260719-14" />
   </head>
   <body class="">
     <header class="topbar">
       <a class="brand" href="index.html" aria-label="HeroCorp accueil">
-        <span class="brand-mark">HC</span>
+        <span class="brand-mark"><img src="herocorp-logo.png" alt="" /></span>
         <span>HeroCorp</span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
         <a href="index.html">Accueil</a>
-        <a href="outils.html">Outils</a>
+        <div class="nav-group"><a class="nav-parent" href="outils.html">Outils</a><div class="dropdown" aria-label="Sous-parties Outils"><a href="outils-des.html">Bo&icirc;te &agrave; d&eacute;s</a><a href="outils-noms.html">G&eacute;n&eacute;rateur de noms</a></div></div>
         <div class="nav-group">
           <a class="nav-parent" href="jeux-role.html">Jeux de r&ocirc;le</a>
           <div class="dropdown" aria-label="Sous-parties Jeux de r&ocirc;le">
@@ -29,9 +29,12 @@
         <div class="nav-group">
           <a class="nav-parent" href="mordheim.html">Mordheim</a>
           <div class="dropdown" aria-label="Sous-parties Mordheim">
-            <a href="mordheim-bande.html">Cr&eacute;er ma bande</a>
             <a href="mordheim-ma-bande.html">Ma bande</a>
+            <a href="mordheim-equipement.html">&Eacute;quipement</a>
             <a href="mordheim-hommes-lezards.html">Hommes-l&eacute;zards</a>
+            <a href="mordheim-bretonniens.html">Bretonniens</a>
+            <a href="mordheim-kermesse-chaos.html">Kermesse du Chaos</a>
+            <a href="mordheim-morts-vivants.html">Morts-vivants</a>
           </div>
         </div>
       </nav>
@@ -44,26 +47,133 @@
       <section class="section band">
         <div class="tiles">
           <article class="tile feature-tile">
-            <h2>Cr&eacute;er ma bande</h2>
-            <p>Constructeur de roster avec 500 PO, choix de faction, achat des membres, &eacute;quipement, XP et statuts de combat.</p>
-            <a class="button primary" href="mordheim-bande.html">Lancer le constructeur</a>
+            <h2>Ma bande</h2>
+            <p>&#128737; Continue ta bande, consulte le tableau rapide, les CO restantes, les d&eacute;penses, les fiches d'unit&eacute;s, XP, statuts et &eacute;quipements.</p>
+            <a class="button primary" href="mordheim-ma-bande.html">Ouvrir ma bande</a>
           </article>
           <article class="tile feature-tile">
             <h2>Hommes-l&eacute;zards</h2>
             <p>Bande compl&egrave;te traduite en fran&ccedil;ais : historique, r&egrave;gles sp&eacute;ciales, recrutement, &eacute;quipement, profils et magie.</p>
             <a class="button primary" href="mordheim-hommes-lezards.html">Ouvrir le dossier</a>
           </article>
+          <article class="tile feature-tile">
+            <h2>Bretonniens</h2>
+            <p>&#9876; Chevalier Qu&ecirc;teux, Chevaliers Errants, &Eacute;cuyers, Hommes d'armes et Archers paysans avec r&egrave;gles de chevalerie.</p>
+            <a class="button primary" href="mordheim-bretonniens.html">Ouvrir le dossier</a>
+          </article>
+          <article class="tile feature-tile">
+            <h2>Kermesse du Chaos</h2>
+            <p>&#129503; Ma&icirc;tre de Kermesse, Brutes, Contamin&eacute;s, Fr&egrave;res, Porte-pestes et Nurglings avec dons de Nurgle.</p>
+            <a class="button primary" href="mordheim-kermesse-chaos.html">Ouvrir le dossier</a>
+          </article>
+          <article class="tile feature-tile">
+            <h2>Morts-vivants</h2>
+            <p>&#9760; Vampire, N&eacute;cromancien, Parias, Goules, Zombies et Loups funestes pour mener la nuit dans Mordheim.</p>
+            <a class="button primary" href="mordheim-morts-vivants.html">Ouvrir le dossier</a>
+          </article>
         </div>
+      </section>
+      <section class="section">
+        <div class="section-heading">
+          <h2>&#127891; March&eacute; et &eacute;quipement</h2>
+          <p>R&eacute;sum&eacute; pratique inspir&eacute; de la Grande Librairie de Mordheim et des r&egrave;gles officielles : chaque guerrier utilise l'&eacute;quipement autoris&eacute; par sa bande.</p>
+        </div>
+        <div class="equipment-reference">
+          <article class="tile">
+            <h3>&#9876; Corps &agrave; corps</h3>
+            <ul>
+              <li><strong>Dague</strong> : arme de base, souvent gratuite au recrutement.</li>
+              <li><strong>Masse / gourdin</strong> : arme bon march&eacute;, utile pour sonner ou assommer.</li>
+              <li><strong>Hache</strong> : bonne contre les armures gr&acirc;ce &agrave; sa p&eacute;n&eacute;tration.</li>
+              <li><strong>&Eacute;p&eacute;e</strong> : arme fiable, souvent choisie pour la parade.</li>
+              <li><strong>Lance</strong> : aide &agrave; recevoir une charge selon les r&egrave;gles d'arme.</li>
+            </ul>
+          </article>
+          <article class="tile">
+            <h3>&#127919; Tir</h3>
+            <ul>
+              <li><strong>Arc court</strong> : port&eacute;e courte, co&ucirc;t faible.</li>
+              <li><strong>Arc</strong> : arme de tir commune et stable.</li>
+              <li><strong>Arc long</strong> : meilleure port&eacute;e, plus cher.</li>
+              <li><strong>Fronde</strong> : tr&egrave;s &eacute;conomique pour &eacute;quiper plusieurs guerriers.</li>
+              <li><strong>Javelot / bolas / sarbacane</strong> : outils mobiles ou sp&eacute;ciaux selon la bande.</li>
+            </ul>
+          </article>
+          <article class="tile">
+            <h3>&#128737; Armures</h3>
+            <ul>
+              <li><strong>Bouclier</strong> : am&eacute;liore la sauvegarde d'armure.</li>
+              <li><strong>Casque</strong> : protection de t&ecirc;te contre certains r&eacute;sultats.</li>
+              <li><strong>Armure l&eacute;g&egrave;re</strong> : sauvegarde 6+, ne g&ecirc;ne pas le mouvement.</li>
+              <li><strong>Armure lourde</strong> : sauvegarde 5+, peut ralentir avec un bouclier.</li>
+              <li><strong>Gromril / ithilmar</strong> : armures rares, ch&egrave;res et tr&egrave;s efficaces.</li>
+            </ul>
+          </article>
+        </div>
+        <p class="source-note">Sources consult&eacute;es : Grande Librairie de Mordheim, pages R&egrave;gles, Armes de tir et Armures.</p>
       </section>
     </main>
     <footer>
       <p>HeroCorp - hub de projets personnel.</p>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-config.js?v=20260716-2"></script>
-    <script src="script.js?v=20260716-2"></script>
+    <script src="supabase-config.js?v=20260719-14"></script>
+    <script src="script.js?v=20260719-14"></script>
   </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

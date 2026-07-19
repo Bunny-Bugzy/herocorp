@@ -1,0 +1,152 @@
+﻿<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>G&eacute;n&eacute;rateur de noms - HeroCorp</title>
+    <link rel="stylesheet" href="styles.css?v=20260719-14" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="HeroCorp accueil">
+        <span class="brand-mark"><img src="herocorp-logo.png" alt="" /></span>
+        <span>HeroCorp</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <div class="nav-group"><a class="nav-parent" href="outils.html">Outils</a><div class="dropdown" aria-label="Sous-parties Outils"><a href="outils-des.html">Bo&icirc;te &agrave; d&eacute;s</a><a href="outils-noms.html">G&eacute;n&eacute;rateur de noms</a></div></div>
+        <div class="nav-group">
+          <a class="nav-parent" href="jeux-role.html">Jeux de r&ocirc;le</a>
+          <div class="dropdown" aria-label="Sous-parties Jeux de r&ocirc;le">
+            <a href="hero-leveling.html">Hero Leveling</a>
+            <a href="zombia.html">Zombia</a>
+            <a href="adjin.html">ADJIN</a>
+            <a href="battle-royale.html">Battle Royale</a>
+            <a href="lost-memories.html">Lost Memories</a>
+          </div>
+        </div>
+        <div class="nav-group">
+          <a class="nav-parent" href="mordheim.html">Mordheim</a>
+          <div class="dropdown" aria-label="Sous-parties Mordheim">
+            <a href="mordheim-ma-bande.html">Ma bande</a>
+            <a href="mordheim-equipement.html">&Eacute;quipement</a>
+            <a href="mordheim-hommes-lezards.html">Hommes-l&eacute;zards</a>
+            <a href="mordheim-bretonniens.html">Bretonniens</a>
+            <a href="mordheim-kermesse-chaos.html">Kermesse du Chaos</a>
+            <a href="mordheim-morts-vivants.html">Morts-vivants</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section class="page-hero section">
+        <h1>G&eacute;n&eacute;rateur de noms</h1>
+        <p>&#128220; Cr&eacute;e vite des noms pour tes personnages, PNJ, clans, familles ou lieux de JDR avec des filtres par race, style et longueur.</p>
+      </section>
+
+      <section class="section name-generator-section">
+        <div class="name-generator" data-name-generator>
+          <aside class="name-controls">
+            <span class="eyebrow">&#127917; Forge &agrave; noms</span>
+            <h2>Filtres</h2>
+            <label>Race / origine
+              <select id="name-race">
+                <option value="human">Humain</option>
+                <option value="bretonnian">Bretonnien</option>
+                <option value="elf">Elfe</option>
+                <option value="dwarf">Nain</option>
+                <option value="orc">Orc</option>
+                <option value="goblin">Gobelin</option>
+                <option value="lizardman">Homme-l&eacute;zard</option>
+                <option value="undead">Mort-vivant</option>
+                <option value="demon">D&eacute;mon / Chaos</option>
+                <option value="nordic">Nordique</option>
+              </select>
+            </label>
+            <label>Type
+              <select id="name-kind">
+                <option value="character">Personnage</option>
+                <option value="hero">H&eacute;ros</option>
+                <option value="villain">Vilain</option>
+                <option value="clan">Clan / famille</option>
+                <option value="place">Lieu</option>
+              </select>
+            </label>
+            <label>Genre
+              <select id="name-gender">
+                <option value="any">Mixte</option>
+                <option value="male">Masculin</option>
+                <option value="female">F&eacute;minin</option>
+              </select>
+            </label>
+            <label>Style
+              <select id="name-tone">
+                <option value="balanced">Classique</option>
+                <option value="dark">Sombre</option>
+                <option value="noble">Noble</option>
+                <option value="wild">Sauvage</option>
+                <option value="ancient">Ancien</option>
+              </select>
+            </label>
+            <label>Longueur
+              <select id="name-length">
+                <option value="medium">Moyen</option>
+                <option value="short">Court</option>
+                <option value="long">Long</option>
+              </select>
+            </label>
+            <label>Nombre de noms
+              <input id="name-count" type="number" min="4" max="24" value="12" />
+            </label>
+            <div class="name-actions">
+              <button class="button primary" type="button" id="generate-names">&#10024; G&eacute;n&eacute;rer</button>
+              <button class="button secondary" type="button" id="clear-favorites">&#128465; Vider favoris</button>
+            </div>
+          </aside>
+
+          <section class="name-results-panel">
+            <div class="name-results-head">
+              <div>
+                <h2>Propositions</h2>
+                <p>Clique sur un nom pour le mettre en favoris. Les favoris restent visibles pendant ta session.</p>
+              </div>
+              <button class="button secondary" type="button" id="copy-names">&#128203; Copier</button>
+            </div>
+            <div class="name-results" id="name-results" aria-live="polite"></div>
+            <div class="name-favorites">
+              <h3>&#11088; Favoris</h3>
+              <div class="name-results compact" id="name-favorites"></div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>HeroCorp - hub de projets personnel.</p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js?v=20260719-14"></script>
+    <script src="script.js?v=20260719-14"></script>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

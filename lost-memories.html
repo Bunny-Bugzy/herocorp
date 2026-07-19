@@ -4,18 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Lost Memories - HeroCorp</title>
-    <link rel="stylesheet" href="styles.css?v=20260716-2" />
+    <link rel="stylesheet" href="styles.css?v=20260719-14" />
   </head>
-  <body class="">
+  <body class="" data-jdr-id="lost-memories" data-jdr-name="Lost Memories" data-jdr-access="3">
     <header class="topbar">
       <a class="brand" href="index.html" aria-label="HeroCorp accueil">
-        <span class="brand-mark">HC</span>
+        <span class="brand-mark"><img src="herocorp-logo.png" alt="" /></span>
         <span>HeroCorp</span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
         <a href="index.html">Accueil</a>
-        <a href="outils.html">Outils</a>
+        <div class="nav-group"><a class="nav-parent" href="outils.html">Outils</a><div class="dropdown" aria-label="Sous-parties Outils"><a href="outils-des.html">Bo&icirc;te &agrave; d&eacute;s</a><a href="outils-noms.html">G&eacute;n&eacute;rateur de noms</a></div></div>
         <div class="nav-group">
           <a class="nav-parent" href="jeux-role.html">Jeux de r&ocirc;le</a>
           <div class="dropdown" aria-label="Sous-parties Jeux de r&ocirc;le">
@@ -29,22 +29,66 @@
         <div class="nav-group">
           <a class="nav-parent" href="mordheim.html">Mordheim</a>
           <div class="dropdown" aria-label="Sous-parties Mordheim">
-            <a href="mordheim-bande.html">Cr&eacute;er ma bande</a>
             <a href="mordheim-ma-bande.html">Ma bande</a>
+            <a href="mordheim-equipement.html">&Eacute;quipement</a>
             <a href="mordheim-hommes-lezards.html">Hommes-l&eacute;zards</a>
+            <a href="mordheim-bretonniens.html">Bretonniens</a>
+            <a href="mordheim-kermesse-chaos.html">Kermesse du Chaos</a>
+            <a href="mordheim-morts-vivants.html">Morts-vivants</a>
           </div>
         </div>
       </nav>
     </header>
     <main>
-      <section class="page-hero section">
-        <h1>Lost Memories</h1>
-        <p>Section pr&eacute;vue pour l'univers, les souvenirs, les chronologies, les myst&egrave;res et les feuilles de personnage.</p>
+      <section class="page-hero section jdr-hero">
+        <div class="jdr-hero-copy">
+          <div class="jdr-title-line">
+            <span class="jdr-symbol-badge" aria-hidden="true">&#129504;</span>
+            <h1>Lost Memories</h1>
+          </div>
+          <p>&#129504; Un JDR m&eacute;di&eacute;val fantastique complet, au temps des marins et des pirates, o&ugrave; un &eacute;quipage amn&eacute;sique s'&eacute;choue sur une &icirc;le bien plus vaste et dangereuse qu'elle ne devrait l'&ecirc;tre.</p>
+          <div class="jdr-hero-actions">
+            <a class="button primary jdr-access-link" href="#lost-status" data-access-level="3">Acc&eacute;der au JDR</a>
+            <small class="access-note">Accès premium prévu à 3,99 € / mois.</small>
+          </div>
+        </div>
       </section>
-      <section class="section band compact-page">
+      <section class="section band lore-section">
+        <div class="lore-layout">
+          <div class="section-heading">
+            <h2>Univers</h2>
+            <p>&#9973; Lost Memories se d&eacute;roule dans une ambiance de 17e si&egrave;cle fantastique, entre navires, ports lointains, marins, pirates, cartes incompl&egrave;tes et l&eacute;gendes que personne ne devrait suivre. Votre navire se retrouve &eacute;chou&eacute; sur une &icirc;le myst&eacute;rieuse apr&egrave;s un &eacute;v&eacute;nement brutal, presque irr&eacute;el.</p>
+            <p>&#128302; Le pire arrive ensuite : les personnages ont perdu la m&eacute;moire. Ils ne savent plus vraiment qui ils sont, pourquoi ils voyageaient, qui ils peuvent croire, ni ce qui les attendait avant le naufrage. Tr&egrave;s vite, ils comprennent que l'&icirc;le est beaucoup plus grande que pr&eacute;vu, remplie de cr&eacute;atures, de pouvoirs, de lieux impossibles et d'autres &eacute;l&eacute;ments fantasy qui ne devraient pas exister sur une simple terre perdue.</p>
+            <p>&#128220; La campagne tourne autour d'une double survie : survivre &agrave; l'&icirc;le, mais aussi survivre &agrave; ce que les souvenirs vont r&eacute;v&eacute;ler. Chaque fragment retrouv&eacute; peut expliquer un lien, une faute, une mission oubli&eacute;e, un pacte ou une menace qui &eacute;tait d&eacute;j&agrave; en marche avant l'&eacute;chouage.</p>
+          </div>
+        </div>
+        <div class="guide-grid">
+          <article class="tile">
+            <h3>&#128173; Souvenirs</h3>
+            <p>Chaque personnage reconstruit son pass&eacute; par fragments : nom, dette, peur, talent, ennemi, promesse ou secret oubli&eacute;.</p>
+          </article>
+          <article class="tile">
+            <h3>&#128270; Myst&egrave;res</h3>
+            <p>L'&icirc;le cache des ruines, des peuples, des cr&eacute;atures, des pouvoirs et des zones qui ne suivent pas les lois normales.</p>
+          </article>
+          <article class="tile">
+            <h3>&#127769; Ambiance</h3>
+            <p>Les joueurs doivent trouver de quoi vivre, comprendre l'&icirc;le, retrouver leur identit&eacute; et choisir s'ils veulent repartir.</p>
+          </article>
+        </div>
+      </section>
+      <section class="section feature-grid">
         <article class="tile wide-tile">
-          <h2>&Agrave; compl&eacute;ter</h2>
-          <p>Cette page est pr&ecirc;te pour recevoir les documents, r&egrave;gles, images, personnages et notes de campagne.</p>
+          <h2>Pr&eacute;sentation du jeu</h2>
+          <p>Dans Lost Memories, les joueurs incarnent des survivants d'un navire &eacute;chou&eacute;. Ils doivent explorer, s'organiser, r&eacute;cup&eacute;rer des ressources, affronter des cr&eacute;atures et comprendre pourquoi cette &icirc;le semble contenir plusieurs mondes en un seul.</p>
+          <p>Le jeu m&eacute;lange aventure maritime, myst&egrave;re, survie, fantasy et reconstruction d'identit&eacute;. Les fiches pourront suivre les souvenirs retrouv&eacute;s, les blessures, les pouvoirs, les relations, les cartes explor&eacute;es et les secrets d&eacute;couverts.</p>
+        </article>
+      </section>
+      <section class="section band compact-page" id="lost-status">
+        <article class="tile wide-tile jdr-status-card">
+          <h2>Dossier en construction</h2>
+          <p>Cette page est pr&ecirc;te pour recevoir les documents, r&egrave;gles, images, personnages, cartes de l'&icirc;le, souvenirs et notes de campagne.</p>
+          <p>Acc&egrave;s pr&eacute;vu en niveau 3 premium avec le futur abonnement HeroCorp &agrave; 3,99 &euro; par mois.</p>
           <a class="text-link" href="jeux-role.html">Retour aux jeux de r&ocirc;le</a>
         </article>
       </section>
@@ -53,10 +97,63 @@
       <p>HeroCorp - hub de projets personnel.</p>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-config.js?v=20260716-2"></script>
-    <script src="script.js?v=20260716-2"></script>
+    <script src="supabase-config.js?v=20260719-14"></script>
+    <script src="script.js?v=20260719-14"></script>
   </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

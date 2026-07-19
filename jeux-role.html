@@ -4,18 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Jeux de r&ocirc;le - HeroCorp</title>
-    <link rel="stylesheet" href="styles.css?v=20260716-2" />
+    <link rel="stylesheet" href="styles.css?v=20260719-14" />
   </head>
   <body>
     <header class="topbar">
       <a class="brand" href="index.html" aria-label="HeroCorp accueil">
-        <span class="brand-mark">HC</span>
+        <span class="brand-mark"><img src="herocorp-logo.png" alt="" /></span>
         <span>HeroCorp</span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
         <a href="index.html">Accueil</a>
-        <a href="outils.html">Outils</a>
+        <div class="nav-group"><a class="nav-parent" href="outils.html">Outils</a><div class="dropdown" aria-label="Sous-parties Outils"><a href="outils-des.html">Bo&icirc;te &agrave; d&eacute;s</a><a href="outils-noms.html">G&eacute;n&eacute;rateur de noms</a></div></div>
         <div class="nav-group">
           <a class="nav-parent" href="jeux-role.html">Jeux de r&ocirc;le</a>
           <div class="dropdown" aria-label="Sous-parties Jeux de r&ocirc;le">
@@ -29,9 +29,12 @@
         <div class="nav-group">
           <a class="nav-parent" href="mordheim.html">Mordheim</a>
           <div class="dropdown" aria-label="Sous-parties Mordheim">
-            <a href="mordheim-bande.html">Cr&eacute;er ma bande</a>
             <a href="mordheim-ma-bande.html">Ma bande</a>
+            <a href="mordheim-equipement.html">&Eacute;quipement</a>
             <a href="mordheim-hommes-lezards.html">Hommes-l&eacute;zards</a>
+            <a href="mordheim-bretonniens.html">Bretonniens</a>
+            <a href="mordheim-kermesse-chaos.html">Kermesse du Chaos</a>
+            <a href="mordheim-morts-vivants.html">Morts-vivants</a>
           </div>
         </div>
       </nav>
@@ -41,48 +44,66 @@
         <h1>Jeux de r&ocirc;le</h1>
         <p>&#127922; Tous les univers JDR de HeroCorp sont rang&eacute;s ici : outils jouables, projets en pr&eacute;paration, pages de pr&eacute;sentation et liens r&eacute;serv&eacute;s aux membres.</p>
       </section>
-      <section class="section band">
-        <div class="project-list page-list">
-          <a href="hero-leveling.html">
-            <strong>Hero Leveling</strong>
-            <span>Progression des h&eacute;ros, niveaux, talents, objectifs et r&eacute;compenses. Lien complet r&eacute;serv&eacute; aux membres connect&eacute;s.</span>
-          </a>
-          <a href="zombia.html">
-            <strong>Zombia</strong>
-            <span>Survie zombie, gestion de groupe, tension, ressources rares et pr&eacute;paration de campagne. Lien complet r&eacute;serv&eacute; aux membres.</span>
-          </a>
-          <a href="adjin.html">
-            <strong>ADJIN</strong>
-            <span>Univers original en cours de cr&eacute;ation : lore, factions, personnages, cartes et aides de jeu arriveront prochainement.</span>
-          </a>
-          <a href="battle-royale.html">
-            <strong>Battle Royale</strong>
-            <span>Projet &agrave; venir pour lancer des affrontements rapides, nerveux et faciles &agrave; organiser entre joueurs.</span>
-          </a>
-          <a href="lost-memories.html">
-            <strong>Lost Memories</strong>
-            <span>Un espace pour les souvenirs, myst&egrave;res, chronologies, personnages et fils rouges d'une campagne plus narrative.</span>
-          </a>
-        </div>
-      </section>
-      <section class="section feature-grid">
-        <article class="tile">
-          <h2>Liens membres</h2>
-          <p>Les outils externes importants ouvrent d'abord la connexion si aucun joueur n'est connect&eacute;. Une fois connect&eacute;, le lien part directement vers l'application.</p>
+      <section class="section jdr-list">
+        <article class="tool-row jdr-row">
+          <div class="tool-icon">&#11088;</div>
+          <div class="tool-body">
+            <h2>Hero Leveling</h2>
+            <p>JDR de progression o&ugrave; les joueurs commencent comme accompagnants de rang E avant de gagner de l'exp&eacute;rience, des talents, des titres et peut-&ecirc;tre un rang bien sup&eacute;rieur.</p>
+            <div class="tool-preview"><span>Rang E &agrave; S</span><span>Portails</span><span>Progression</span></div>
+            <small class="access-note">Acc&egrave;s r&eacute;serv&eacute; aux comptes HeroCorp.</small>
+          </div>
+          <a class="button primary" href="hero-leveling.html">Voir le JDR</a>
         </article>
-        <article class="tile">
-          <h2>Projets &agrave; venir</h2>
-          <p>ADJIN et Battle Royale ont d&eacute;j&agrave; leur place dans le menu pour pr&eacute;parer la suite sans casser la navigation.</p>
+
+        <article class="tool-row jdr-row">
+          <div class="tool-icon">&#129503;</div>
+          <div class="tool-body">
+            <h2>Zombia</h2>
+            <p>Univers de survie zombie centr&eacute; sur la tension, les ressources, les choix difficiles et la gestion d'un groupe qui doit rester vivant malgr&eacute; le manque de tout.</p>
+            <div class="tool-preview"><span>Survie</span><span>Ressources</span><span>Infection</span></div>
+            <small class="access-note">Acc&egrave;s r&eacute;serv&eacute; aux comptes HeroCorp.</small>
+          </div>
+          <a class="button primary" href="zombia.html">Voir le JDR</a>
         </article>
-        <article class="tile">
-          <h2>Organisation</h2>
-          <p>HeroCorp garde les JDR, Mordheim et les futurs outils dans un m&ecirc;me hub pour retrouver vite ce qu'il faut avant une partie.</p>
+
+        <article class="tool-row jdr-row">
+          <div class="tool-icon">&#128302;</div>
+          <div class="tool-body">
+            <h2>ADJIN</h2>
+            <p>JDR bas&eacute; sur l'univers du manga Ajin, jou&eacute; avec vos r&egrave;gles maison : immortalit&eacute;, fuite, exp&eacute;rimentations, factions et pouvoirs dangereux.</p>
+            <div class="tool-preview"><span>Ajin</span><span>Immortalit&eacute;</span><span>R&egrave;gles maison</span></div>
+            <small class="access-note">Acc&egrave;s public.</small>
+          </div>
+          <a class="button primary" href="adjin.html">Voir le JDR</a>
+        </article>
+
+        <article class="tool-row jdr-row">
+          <div class="tool-icon">&#9876;</div>
+          <div class="tool-body">
+            <h2>Battle Royale</h2>
+            <p>JDR inspir&eacute; du film original : les participants commencent sur une map, fouillent, se d&eacute;placent, s'allient ou se trahissent pour survivre.</p>
+            <div class="tool-preview"><span>Map</span><span>Survie</span><span>Film original</span></div>
+            <small class="access-note">Acc&egrave;s r&eacute;serv&eacute; aux comptes HeroCorp.</small>
+          </div>
+          <a class="button secondary" href="battle-royale.html">En pr&eacute;paration</a>
+        </article>
+
+        <article class="tool-row jdr-row">
+          <div class="tool-icon">&#128367;</div>
+          <div class="tool-body">
+            <h2>Lost Memories</h2>
+            <p>JDR m&eacute;di&eacute;val fantastique au 17e si&egrave;cle : marins, pirates, navire &eacute;chou&eacute;, personnages amn&eacute;siques et &icirc;le immense pleine de cr&eacute;atures.</p>
+            <div class="tool-preview"><span>Pirates</span><span>&Icirc;le myst&egrave;re</span><span>Fantasy</span></div>
+            <small class="access-note">Acc&egrave;s premium pr&eacute;vu &agrave; 3,99 &euro; / mois.</small>
+          </div>
+          <a class="button primary" href="lost-memories.html">Voir le JDR</a>
         </article>
       </section>
       <section class="section">
         <div class="section-heading">
           <h2>Actualit&eacute;s JDR</h2>
-          <p>&#128310; Hero Leveling et Zombia ont maintenant une page d'acc&egrave;s membre. ADJIN et Battle Royale sont ajout&eacute;s comme projets &agrave; venir.</p>
+          <p>&#128310; La section JDR est maintenant pr&eacute;sent&eacute;e comme les outils : un bloc par univers, avec r&eacute;sum&eacute;, aper&ccedil;u et acc&egrave;s clair.</p>
         </div>
       </section>
     </main>
@@ -90,8 +111,61 @@
       <p>HeroCorp - hub de projets personnel.</p>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-config.js?v=20260716-2"></script>
-    <script src="script.js?v=20260716-2"></script>
+    <script src="supabase-config.js?v=20260719-14"></script>
+    <script src="script.js?v=20260719-14"></script>
   </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 

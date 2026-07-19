@@ -4,18 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Zombia - HeroCorp</title>
-    <link rel="stylesheet" href="styles.css?v=20260716-2" />
+    <link rel="stylesheet" href="styles.css?v=20260719-14" />
   </head>
-  <body>
+  <body data-jdr-id="zombia" data-jdr-name="Zombia" data-jdr-access="2" data-jdr-url="https://zombia.netlify.app/">
     <header class="topbar">
       <a class="brand" href="index.html" aria-label="HeroCorp accueil">
-        <span class="brand-mark">HC</span>
+        <span class="brand-mark"><img src="herocorp-logo.png" alt="" /></span>
         <span>HeroCorp</span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
         <a href="index.html">Accueil</a>
-        <a href="outils.html">Outils</a>
+        <div class="nav-group"><a class="nav-parent" href="outils.html">Outils</a><div class="dropdown" aria-label="Sous-parties Outils"><a href="outils-des.html">Bo&icirc;te &agrave; d&eacute;s</a><a href="outils-noms.html">G&eacute;n&eacute;rateur de noms</a></div></div>
         <div class="nav-group">
           <a class="nav-parent" href="jeux-role.html">Jeux de r&ocirc;le</a>
           <div class="dropdown" aria-label="Sous-parties Jeux de r&ocirc;le">
@@ -29,37 +29,65 @@
         <div class="nav-group">
           <a class="nav-parent" href="mordheim.html">Mordheim</a>
           <div class="dropdown" aria-label="Sous-parties Mordheim">
-            <a href="mordheim-bande.html">Cr&eacute;er ma bande</a>
             <a href="mordheim-ma-bande.html">Ma bande</a>
+            <a href="mordheim-equipement.html">&Eacute;quipement</a>
             <a href="mordheim-hommes-lezards.html">Hommes-l&eacute;zards</a>
+            <a href="mordheim-bretonniens.html">Bretonniens</a>
+            <a href="mordheim-kermesse-chaos.html">Kermesse du Chaos</a>
+            <a href="mordheim-morts-vivants.html">Morts-vivants</a>
           </div>
         </div>
       </nav>
     </header>
     <main>
-      <section class="page-hero section">
-        <h1>Zombia</h1>
-        <p>&#129503; L'espace zombie de HeroCorp : survie, tension, exploration, ressources rares et d&eacute;cisions rapides dans un monde qui tombe en morceaux.</p>
+      <section class="page-hero section jdr-hero">
+        <div class="jdr-hero-copy">
+          <div class="jdr-title-line">
+            <span class="jdr-symbol-badge" aria-hidden="true">&#129503;</span>
+            <h1>Zombia</h1>
+          </div>
+          <p>&#129503; Un JDR de survie, de panique et de choix difficiles dans un monde contamin&eacute;, o&ugrave; chaque balle, chaque ration et chaque minute peut sauver un groupe ou le condamner.</p>
+          <div class="jdr-hero-actions">
+            <a class="button primary jdr-access-link" href="https://zombia.netlify.app/" target="_blank" rel="noopener" data-access-level="2">Acc&eacute;der au JDR</a>
+            <small class="access-note">Accès réservé aux comptes HeroCorp.</small>
+          </div>
+        </div>
+      </section>
+      <section class="section band lore-section">
+        <div class="lore-layout">
+          <div class="section-heading">
+            <h2>Univers</h2>
+            <p>&#127959; Zombia se d&eacute;roule apr&egrave;s l'effondrement progressif des villes. L'infection n'a pas seulement d&eacute;truit les rues : elle a cass&eacute; les habitudes, les familles, les routes de ravitaillement et la confiance entre survivants. Les anciennes zones s&ucirc;res deviennent des pi&egrave;ges, les h&ocirc;pitaux sont vid&eacute;s, les entrep&ocirc;ts sont surveill&eacute;s, et les rumeurs valent parfois plus cher que les armes.</p>
+            <p>&#128737; Les personnages ne sont pas forc&eacute;ment des h&eacute;ros. Ce sont des survivants, des civils, des anciens militaires, des m&eacute;decins, des m&eacute;caniciens, des &eacute;claireurs ou des gens ordinaires qui ont appris trop vite. Leur force vient autant de leurs comp&eacute;tences que de leurs liens, de leurs dettes et de ce qu'ils acceptent de faire pour continuer.</p>
+          </div>
+        </div>
+        <div class="guide-grid">
+          <article class="tile">
+            <h3>&#129504; Tension</h3>
+            <p>Chaque sc&egrave;ne doit poser une question claire : avancer, fouiller, fuir, sauver quelqu'un ou abandonner quelque chose d'important.</p>
+          </article>
+          <article class="tile">
+            <h3>&#127919; Ressources</h3>
+            <p>La nourriture, les soins, les munitions et l'essence deviennent des objectifs de jeu. Tout a un co&ucirc;t, m&ecirc;me une victoire.</p>
+          </article>
+          <article class="tile">
+            <h3>&#128162; Infection</h3>
+            <p>La menace zombie sert autant &agrave; mettre la pression qu'&agrave; r&eacute;v&eacute;ler les caract&egrave;res du groupe.</p>
+          </article>
+        </div>
       </section>
       <section class="section feature-grid">
-        <article class="tile">
-          <h2>Survie et pression</h2>
-          <p>Zombia tourne autour des choix difficiles : qui prot&eacute;ger, quoi fouiller, quand fuir, et comment garder un groupe vivant quand tout devient dangereux.</p>
-        </article>
-        <article class="tile">
-          <h2>Pour les parties</h2>
-          <p>La page sert de porte d'entr&eacute;e pour retrouver l'outil, pr&eacute;parer les sc&egrave;nes, suivre les survivants et garder les infos importantes au m&ecirc;me endroit.</p>
-        </article>
-        <article class="tile">
-          <h2>Acc&egrave;s prot&eacute;g&eacute;</h2>
-          <p>Le lien vers l'application compl&egrave;te est r&eacute;serv&eacute; aux membres connect&eacute;s afin de garder une logique d'espace joueur.</p>
+        <article class="tile wide-tile">
+          <h2>Pr&eacute;sentation du jeu</h2>
+          <p>Dans Zombia, la partie tourne autour de l'exploration, des refuges, des risques et des relations dans un groupe sous pression. Une mission simple peut devenir un dilemme : ramener des vivres, r&eacute;cup&eacute;rer un survivant, traverser une zone infest&eacute;e ou choisir qui aura droit au dernier soin.</p>
+          <p>Le jeu est pens&eacute; pour des sessions nerveuses, avec des objectifs faciles &agrave; comprendre et des cons&eacute;quences visibles apr&egrave;s chaque sortie.</p>
         </article>
       </section>
       <section class="section band compact-page">
         <article class="tile wide-tile">
           <h2>Acc&egrave;s membre</h2>
           <p>Connecte-toi &agrave; HeroCorp pour ouvrir le lien externe. Si tu n'es pas connect&eacute;, la fen&ecirc;tre de connexion s'ouvre automatiquement.</p>
-          <a class="button primary member-only" href="https://zombia.netlify.app/" target="_blank" rel="noopener">Ouvrir Zombia</a>
+          <a class="button primary jdr-access-link" href="https://zombia.netlify.app/" target="_blank" rel="noopener" data-access-level="2">Ouvrir Zombia</a>
           <a class="text-link" href="jeux-role.html">Retour aux jeux de r&ocirc;le</a>
         </article>
       </section>
@@ -74,8 +102,61 @@
       <p>HeroCorp - hub de projets personnel.</p>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-config.js?v=20260716-2"></script>
-    <script src="script.js?v=20260716-2"></script>
+    <script src="supabase-config.js?v=20260719-14"></script>
+    <script src="script.js?v=20260719-14"></script>
   </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 

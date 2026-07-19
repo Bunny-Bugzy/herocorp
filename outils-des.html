@@ -1,0 +1,122 @@
+﻿<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bo&icirc;te &agrave; d&eacute;s - HeroCorp</title>
+    <link rel="stylesheet" href="styles.css?v=20260719-14" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="HeroCorp accueil">
+        <span class="brand-mark"><img src="herocorp-logo.png" alt="" /></span>
+        <span>HeroCorp</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <div class="nav-group"><a class="nav-parent" href="outils.html">Outils</a><div class="dropdown" aria-label="Sous-parties Outils"><a href="outils-des.html">Bo&icirc;te &agrave; d&eacute;s</a><a href="outils-noms.html">G&eacute;n&eacute;rateur de noms</a></div></div>
+        <div class="nav-group">
+          <a class="nav-parent" href="jeux-role.html">Jeux de r&ocirc;le</a>
+          <div class="dropdown" aria-label="Sous-parties Jeux de r&ocirc;le">
+            <a href="hero-leveling.html">Hero Leveling</a>
+            <a href="zombia.html">Zombia</a>
+            <a href="adjin.html">ADJIN</a>
+            <a href="battle-royale.html">Battle Royale</a>
+            <a href="lost-memories.html">Lost Memories</a>
+          </div>
+        </div>
+        <div class="nav-group">
+          <a class="nav-parent" href="mordheim.html">Mordheim</a>
+          <div class="dropdown" aria-label="Sous-parties Mordheim">
+            <a href="mordheim-ma-bande.html">Ma bande</a>
+            <a href="mordheim-equipement.html">&Eacute;quipement</a>
+            <a href="mordheim-hommes-lezards.html">Hommes-l&eacute;zards</a>
+            <a href="mordheim-bretonniens.html">Bretonniens</a>
+            <a href="mordheim-kermesse-chaos.html">Kermesse du Chaos</a>
+            <a href="mordheim-morts-vivants.html">Morts-vivants</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section class="page-hero section">
+        <h1>Bo&icirc;te &agrave; d&eacute;s</h1>
+        <p>Ajoute les d&eacute;s au pool, ajuste le bonus, puis lance le jet complet.</p>
+      </section>
+      <section class="section dice-tool-section">
+        <div class="dice-tool dice-tool-full" data-dice-tool>
+          <div class="dice-copy">
+            <span class="eyebrow">&#127922; Pool de d&eacute;s</span>
+            <h2>Choisis tes d&eacute;s</h2>
+            <p>Clique sur un type de d&eacute; pour l'ajouter au pool. Clique sur un d&eacute; dans le pool pour le retirer. Le total se calcule avec le bonus ou malus.</p>
+            <div class="dice-picker" aria-label="Types de d&eacute;s">
+              <button type="button" data-add-die="4">D4</button>
+              <button type="button" data-add-die="6">D6</button>
+              <button type="button" data-add-die="8">D8</button>
+              <button type="button" data-add-die="10">D10</button>
+              <button type="button" data-add-die="12">D12</button>
+              <button type="button" data-add-die="20">D20</button>
+              <button type="button" data-add-die="100">D100</button>
+            </div>
+          </div>
+          <div class="dice-panel">
+            <label>Bonus / malus
+              <input id="dice-modifier" type="number" value="0" />
+            </label>
+            <div class="dice-pool" id="dice-pool"></div>
+            <div class="dice-actions">
+              <button class="button primary dice-roll-button" type="button" id="roll-dice">&#127922; Lancer le pool</button>
+              <button class="button secondary" type="button" id="clear-dice-pool">Vider</button>
+            </div>
+            <div class="dice-result" aria-live="polite">
+              <span id="dice-formula">Pool vide</span>
+              <strong id="dice-total">-</strong>
+              <p id="dice-detail">Ajoute des d&eacute;s pour commencer.</p>
+            </div>
+            <div class="dice-history" id="dice-history" aria-label="Historique des jets"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>HeroCorp - hub de projets personnel.</p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js?v=20260719-14"></script>
+    <script src="script.js?v=20260719-14"></script>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -4,18 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Battle Royale - HeroCorp</title>
-    <link rel="stylesheet" href="styles.css?v=20260716-2" />
+    <link rel="stylesheet" href="styles.css?v=20260719-14" />
   </head>
-  <body>
+  <body data-jdr-id="battle-royale" data-jdr-name="Battle Royale" data-jdr-access="2">
     <header class="topbar">
       <a class="brand" href="index.html" aria-label="HeroCorp accueil">
-        <span class="brand-mark">HC</span>
+        <span class="brand-mark"><img src="herocorp-logo.png" alt="" /></span>
         <span>HeroCorp</span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
         <a href="index.html">Accueil</a>
-        <a href="outils.html">Outils</a>
+        <div class="nav-group"><a class="nav-parent" href="outils.html">Outils</a><div class="dropdown" aria-label="Sous-parties Outils"><a href="outils-des.html">Bo&icirc;te &agrave; d&eacute;s</a><a href="outils-noms.html">G&eacute;n&eacute;rateur de noms</a></div></div>
         <div class="nav-group">
           <a class="nav-parent" href="jeux-role.html">Jeux de r&ocirc;le</a>
           <div class="dropdown" aria-label="Sous-parties Jeux de r&ocirc;le">
@@ -29,36 +29,64 @@
         <div class="nav-group">
           <a class="nav-parent" href="mordheim.html">Mordheim</a>
           <div class="dropdown" aria-label="Sous-parties Mordheim">
-            <a href="mordheim-bande.html">Cr&eacute;er ma bande</a>
             <a href="mordheim-ma-bande.html">Ma bande</a>
+            <a href="mordheim-equipement.html">&Eacute;quipement</a>
             <a href="mordheim-hommes-lezards.html">Hommes-l&eacute;zards</a>
+            <a href="mordheim-bretonniens.html">Bretonniens</a>
+            <a href="mordheim-kermesse-chaos.html">Kermesse du Chaos</a>
+            <a href="mordheim-morts-vivants.html">Morts-vivants</a>
           </div>
         </div>
       </nav>
     </header>
     <main>
-      <section class="page-hero section">
-        <h1>Battle Royale</h1>
-        <p>&#127942; Battle Royale est une future zone HeroCorp pour organiser des affrontements rapides, nerveux et faciles &agrave; lancer entre plusieurs joueurs ou groupes.</p>
+      <section class="page-hero section jdr-hero">
+        <div class="jdr-hero-copy">
+          <div class="jdr-title-line">
+            <span class="jdr-symbol-badge" aria-hidden="true">&#127942;</span>
+            <h1>Battle Royale</h1>
+          </div>
+          <p>&#127942; Un JDR inspir&eacute; du film original Battle Royale : des participants largu&eacute;s sur une map, des zones &agrave; g&eacute;rer, des choix rapides, et une seule urgence : survivre.</p>
+          <div class="jdr-hero-actions">
+            <a class="button primary jdr-access-link" href="#battle-status" data-access-level="2">Acc&eacute;der au JDR</a>
+            <small class="access-note">Accès réservé aux comptes HeroCorp.</small>
+          </div>
+        </div>
+      </section>
+      <section class="section band lore-section">
+        <div class="lore-layout">
+          <div class="section-heading">
+            <h2>Univers</h2>
+            <p>&#9876; Battle Royale reprend l'id&eacute;e d'un groupe jet&eacute; sur une carte ferm&eacute;e, sans vraie pr&eacute;paration, avec des ressources limit&eacute;es et une pression qui augmente &agrave; chaque tour. La map devient un personnage &agrave; part enti&egrave;re : lieux dangereux, caches, zones interdites, rencontres forc&eacute;es et trajectoires impossibles &agrave; pr&eacute;voir.</p>
+            <p>&#127919; Le principe est direct : on commence sur une map, puis go. Les joueurs doivent se d&eacute;placer, fouiller, fuir, tendre des pi&egrave;ges, n&eacute;gocier ou attaquer. Le plaisir vient de la tension imm&eacute;diate, des alliances fragiles et du fait que chaque mauvais choix peut retourner toute la partie.</p>
+          </div>
+        </div>
+        <div class="guide-grid">
+          <article class="tile">
+            <h3>&#128506; Ar&egrave;ne</h3>
+            <p>Une carte avec points de d&eacute;part, lieux &agrave; fouiller, zones dangereuses, passages risqu&eacute;s et annonces qui forcent le mouvement.</p>
+          </article>
+          <article class="tile">
+            <h3>&#9889; Rythme</h3>
+            <p>Des tours rapides, peu de temps mort et des d&eacute;cisions tranch&eacute;es pour garder l'&eacute;nergie de la partie.</p>
+          </article>
+          <article class="tile">
+            <h3>&#127873; R&eacute;compenses</h3>
+            <p>Armes, sacs de d&eacute;part, objets improvis&eacute;s, soins, nourriture et informations peuvent changer la situation d'un joueur.</p>
+          </article>
+        </div>
       </section>
       <section class="section feature-grid">
-        <article class="tile">
-          <h2>Concept</h2>
-          <p>Des combattants, un terrain qui force les rencontres, des objectifs simples et une partie qui avance vite sans perdre le c&ocirc;t&eacute; tactique.</p>
-        </article>
-        <article class="tile">
-          <h2>Ce qui arrivera</h2>
-          <p>La page pourra accueillir les r&egrave;gles, les profils, les objets, les cartes d'ar&egrave;ne et les outils pour pr&eacute;parer une session en quelques minutes.</p>
-        </article>
-        <article class="tile">
-          <h2>Statut</h2>
-          <p>En cours de cr&eacute;ation. La section est d&eacute;j&agrave; plac&eacute;e dans le menu pour garder une navigation claire.</p>
+        <article class="tile wide-tile">
+          <h2>Pr&eacute;sentation du jeu</h2>
+          <p>Battle Royale servira &agrave; organiser des parties tendues autour d'une map : choix du terrain, placement des participants, tirage de mat&eacute;riel, &eacute;v&eacute;nements, alliances, trahisons et fin de partie.</p>
+          <p>On s'en occupera plus tard en d&eacute;tail, avec les r&egrave;gles, les cartes, les objets et les outils pour lancer une session rapidement.</p>
         </article>
       </section>
-      <section class="section band compact-page">
-        <article class="tile wide-tile">
+      <section class="section band compact-page" id="battle-status">
+        <article class="tile wide-tile jdr-status-card">
           <h2>Arrive prochainement</h2>
-          <p>&#128679; Les r&egrave;gles, outils et documents Battle Royale seront ajout&eacute;s plus tard.</p>
+          <p>&#128679; Les r&egrave;gles, outils, cartes et documents Battle Royale seront ajout&eacute;s plus tard.</p>
           <a class="text-link" href="jeux-role.html">Retour aux jeux de r&ocirc;le</a>
         </article>
       </section>
@@ -67,8 +95,61 @@
       <p>HeroCorp - hub de projets personnel.</p>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-config.js?v=20260716-2"></script>
-    <script src="script.js?v=20260716-2"></script>
+    <script src="supabase-config.js?v=20260719-14"></script>
+    <script src="script.js?v=20260719-14"></script>
   </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 

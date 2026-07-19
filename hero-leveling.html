@@ -4,18 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Hero Leveling - HeroCorp</title>
-    <link rel="stylesheet" href="styles.css?v=20260716-2" />
+    <link rel="stylesheet" href="styles.css?v=20260719-14" />
   </head>
-  <body>
+  <body data-jdr-id="hero-leveling" data-jdr-name="Hero Leveling" data-jdr-access="2" data-jdr-url="https://hero-leveling.netlify.app/">
     <header class="topbar">
       <a class="brand" href="index.html" aria-label="HeroCorp accueil">
-        <span class="brand-mark">HC</span>
+        <span class="brand-mark"><img src="herocorp-logo.png" alt="" /></span>
         <span>HeroCorp</span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
         <a href="index.html">Accueil</a>
-        <a href="outils.html">Outils</a>
+        <div class="nav-group"><a class="nav-parent" href="outils.html">Outils</a><div class="dropdown" aria-label="Sous-parties Outils"><a href="outils-des.html">Bo&icirc;te &agrave; d&eacute;s</a><a href="outils-noms.html">G&eacute;n&eacute;rateur de noms</a></div></div>
         <div class="nav-group">
           <a class="nav-parent" href="jeux-role.html">Jeux de r&ocirc;le</a>
           <div class="dropdown" aria-label="Sous-parties Jeux de r&ocirc;le">
@@ -29,44 +29,76 @@
         <div class="nav-group">
           <a class="nav-parent" href="mordheim.html">Mordheim</a>
           <div class="dropdown" aria-label="Sous-parties Mordheim">
-            <a href="mordheim-bande.html">Cr&eacute;er ma bande</a>
             <a href="mordheim-ma-bande.html">Ma bande</a>
+            <a href="mordheim-equipement.html">&Eacute;quipement</a>
             <a href="mordheim-hommes-lezards.html">Hommes-l&eacute;zards</a>
+            <a href="mordheim-bretonniens.html">Bretonniens</a>
+            <a href="mordheim-kermesse-chaos.html">Kermesse du Chaos</a>
+            <a href="mordheim-morts-vivants.html">Morts-vivants</a>
           </div>
         </div>
       </nav>
     </header>
     <main>
-      <section class="page-hero section">
-        <h1>Hero Leveling</h1>
-        <p>&#11088; L'espace de progression pour suivre les h&eacute;ros importants : niveaux, talents, objectifs, r&eacute;compenses et mont&eacute;e en puissance au fil des sessions.</p>
+      <section class="page-hero section jdr-hero">
+        <div class="jdr-hero-copy">
+          <div class="jdr-title-line">
+            <img class="hero-leveling-badge" src="hero-leveling-badge.png" alt="Badge Hero Leveling Beta" />
+            <h1>Hero Leveling</h1>
+          </div>
+          <p>&#11088; Un JDR de progression, de rangs et d'&eacute;veil de puissance, pens&eacute; pour suivre des personnages qui commencent modestes et deviennent peu &agrave; peu des figures capables de changer le cours d'une mission.</p>
+          <div class="jdr-hero-actions">
+            <a class="button primary jdr-access-link" href="https://hero-leveling.netlify.app/" target="_blank" rel="noopener" data-access-level="2">Acc&eacute;der au JDR</a>
+            <small class="access-note">Accès réservé aux comptes HeroCorp.</small>
+          </div>
+        </div>
+      </section>
+      <section class="section band lore-section">
+        <div class="lore-layout">
+          <div class="section-heading">
+            <h2>Univers</h2>
+            <p>&#128160; Hero Leveling se d&eacute;roule dans une &eacute;poque proche de la n&ocirc;tre, apr&egrave;s l'apparition des premiers portails. Au d&eacute;but, personne ne comprend vraiment ce qui arrive : des failles s'ouvrent dans les villes, les campagnes ou les zones abandonn&eacute;es, lib&eacute;rant des cr&eacute;atures impossibles et menant vers des donjons qui ne suivent pas toujours les lois du monde normal. Les premiers groupes envoy&eacute;s &agrave; l'int&eacute;rieur reviennent bris&eacute;s, transform&eacute;s ou ne reviennent pas du tout. Peu &agrave; peu, les &Eacute;tats, les guildes et les organisations priv&eacute;es cr&eacute;ent des bureaux de crise, puis de vraies guildes de chasseurs, capables d'identifier les portails, de classer les menaces et d'envoyer des &eacute;quipes avant qu'une ville enti&egrave;re ne bascule.</p>
+            <p>&#9889; Dans ce monde, certains humains se sont &eacute;veill&eacute;s. Leur corps, leur esprit ou leur &acirc;me ont r&eacute;agi &agrave; l'&eacute;nergie des portails, leur donnant des pouvoirs impossibles : force surnaturelle, magie, soins, invocation, perception, vitesse ou capacit&eacute;s plus &eacute;tranges encore. Chaque &eacute;veill&eacute; est rang&eacute; de E &agrave; S selon la puissance d&eacute;tect&eacute;e au moment de son apparition. Pour la plupart, ce rang est une sentence : un rang E restera rang E, un rang B restera rang B, et m&ecirc;me un chasseur courageux ne peut normalement pas franchir la limite de son &eacute;veil.</p>
+            <p>&#127919; Les joueurs commencent pourtant dans la zone oubli&eacute;e du syst&egrave;me : accompagnants, renforts, porteurs, &eacute;claireurs ou chasseurs de rang E envoy&eacute;s avec les &eacute;quipes principales. Ils ne sont pas cens&eacute;s devenir des l&eacute;gendes. Mais quelque chose en eux d&eacute;raille par rapport aux r&egrave;gles connues : ils peuvent progresser, apprendre, survivre &agrave; l'impossible et monter l&agrave; o&ugrave; les autres restent fig&eacute;s. C'est cette anomalie qui transforme une simple mission de soutien en d&eacute;but d'ascension.</p>
+          </div>
+          <figure class="jdr-hero-art lore-visual">
+            <img src="hero-leveling-cover.png" alt="Chasseur face &agrave; un portail de donjon magique" />
+          </figure>
+        </div>
+        <div class="guide-grid">
+          <article class="tile">
+            <h3>&#127775; Les rangs</h3>
+            <p>Les humains &eacute;veill&eacute;s sont class&eacute;s de E &agrave; S. Ce classement sert &agrave; autoriser les missions, former les groupes et limiter les pertes. Normalement, le rang d'un chasseur ne change pas.</p>
+          </article>
+          <article class="tile">
+            <h3>&#128682; Les portails</h3>
+            <p>Les portails ouvrent sur des zones instables : ruines, antres, labyrinthes, forteresses ou territoires anormaux. On y entre pour remplir un objectif, r&eacute;cup&eacute;rer des ressources, sauver des civils ou refermer une menace.</p>
+          </article>
+          <article class="tile">
+            <h3>&#9889; L'&eacute;veil</h3>
+            <p>L'&eacute;veil donne un pouvoir, mais pas une progression. Les personnages joueurs sont l'exception : une anomalie rare capable de transformer l'exp&eacute;rience, les blessures et les victoires en &eacute;volution r&eacute;elle.</p>
+          </article>
+        </div>
       </section>
       <section class="section feature-grid">
-        <article class="tile">
-          <h2>Suivi des h&eacute;ros</h2>
-          <p>Hero Leveling sert &agrave; garder une fiche claire pour chaque personnage qui compte. On peut suivre son &eacute;volution, ses choix, ses bonus et ce qu'il a gagn&eacute; pendant la campagne.</p>
-        </article>
-        <article class="tile">
-          <h2>Ambiance de campagne</h2>
-          <p>L'id&eacute;e est de rendre la progression plus visible et plus motivante. Les personnages ne restent pas fig&eacute;s : ils deviennent plus forts, plus marqu&eacute;s par l'histoire, et plus faciles &agrave; retrouver entre deux parties.</p>
-        </article>
-        <article class="tile">
-          <h2>Dans HeroCorp</h2>
-          <p>Cette page pr&eacute;sente le projet et sert de portail propre vers l'application compl&egrave;te. Le lien est r&eacute;serv&eacute; aux membres connect&eacute;s.</p>
+        <article class="tile wide-tile">
+          <h2>Pr&eacute;sentation du jeu</h2>
+          <p>Dans Hero Leveling, vous incarnez les joueurs qui accompagnent les groupes principaux comme renforts de rang E. Au d&eacute;but, vous &ecirc;tes ceux qu'on sous-estime : porteurs, &eacute;claireurs, apprentis combattants, soigneurs d&eacute;butants ou chasseurs encore inconnus.</p>
+          <p>Mais contrairement &agrave; la plupart des simples accompagnants, vous avez la possibilit&eacute; d'augmenter. Vos actions en mission, vos choix de progression, vos risques et vos victoires construisent votre fiche. Vous pouvez gagner de l'exp&eacute;rience, d&eacute;bloquer des comp&eacute;tences, monter en rang, obtenir de nouveaux titres et devenir une vraie force dans l'&eacute;quipe.</p>
         </article>
       </section>
       <section class="section band compact-page">
         <article class="tile wide-tile">
-          <h2>Acc&egrave;s membre</h2>
-          <p>Connecte-toi &agrave; HeroCorp pour ouvrir le lien externe. Si tu n'es pas connect&eacute;, la fen&ecirc;tre de connexion s'ouvre automatiquement.</p>
-          <a class="button primary member-only" href="https://hero-leveling.netlify.app/" target="_blank" rel="noopener">Ouvrir Hero Leveling</a>
+          <h2>Acc&eacute;der au jeu de r&ocirc;le</h2>
+          <p>&#128274; Acc&egrave;s membre uniquement. Connecte-toi &agrave; HeroCorp pour ouvrir l'application Hero Leveling et retrouver l'espace complet du JDR.</p>
+          <a class="button primary jdr-access-link" href="https://hero-leveling.netlify.app/" target="_blank" rel="noopener" data-access-level="2">Acc&eacute;der &agrave; Hero Leveling</a>
           <a class="text-link" href="jeux-role.html">Retour aux jeux de r&ocirc;le</a>
         </article>
       </section>
       <section class="section">
         <div class="section-heading">
           <h2>Actualit&eacute;</h2>
-          <p>&#128310; Hero Leveling est ajout&eacute; avec un lien prot&eacute;g&eacute; pour les membres HeroCorp.</p>
+          <p>&#128310; La page Hero Leveling re&ccedil;oit une pr&eacute;sentation d'univers, une explication du jeu et une illustration de portail.</p>
         </div>
       </section>
     </main>
@@ -74,8 +106,62 @@
       <p>HeroCorp - hub de projets personnel.</p>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-config.js?v=20260716-2"></script>
-    <script src="script.js?v=20260716-2"></script>
+    <script src="supabase-config.js?v=20260719-14"></script>
+    <script src="script.js?v=20260719-14"></script>
   </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 

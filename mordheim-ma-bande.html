@@ -4,18 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Ma bande - HeroCorp</title>
-    <link rel="stylesheet" href="styles.css?v=20260716-2" />
+    <link rel="stylesheet" href="styles.css?v=20260719-14" />
   </head>
-  <body class="band-page">
+  <body class="band-index-page">
     <header class="topbar">
       <a class="brand" href="index.html" aria-label="HeroCorp accueil">
-        <span class="brand-mark">HC</span>
+        <span class="brand-mark"><img src="herocorp-logo.png" alt="" /></span>
         <span>HeroCorp</span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
         <a href="index.html">Accueil</a>
-        <a href="outils.html">Outils</a>
+        <div class="nav-group"><a class="nav-parent" href="outils.html">Outils</a><div class="dropdown" aria-label="Sous-parties Outils"><a href="outils-des.html">Bo&icirc;te &agrave; d&eacute;s</a><a href="outils-noms.html">G&eacute;n&eacute;rateur de noms</a></div></div>
         <div class="nav-group">
           <a class="nav-parent" href="jeux-role.html">Jeux de r&ocirc;le</a>
           <div class="dropdown" aria-label="Sous-parties Jeux de r&ocirc;le">
@@ -29,9 +29,12 @@
         <div class="nav-group">
           <a class="nav-parent" href="mordheim.html">Mordheim</a>
           <div class="dropdown" aria-label="Sous-parties Mordheim">
-            <a href="mordheim-bande.html">Cr&eacute;er ma bande</a>
             <a href="mordheim-ma-bande.html">Ma bande</a>
+            <a href="mordheim-equipement.html">&Eacute;quipement</a>
             <a href="mordheim-hommes-lezards.html">Hommes-l&eacute;zards</a>
+            <a href="mordheim-bretonniens.html">Bretonniens</a>
+            <a href="mordheim-kermesse-chaos.html">Kermesse du Chaos</a>
+            <a href="mordheim-morts-vivants.html">Morts-vivants</a>
           </div>
         </div>
       </nav>
@@ -40,69 +43,90 @@
     <main>
       <section class="page-hero section roster-hero">
         <h1>Ma bande</h1>
-        <p>âš”ï¸ Vue rapide de l'&eacute;quipe, puis fiches compl&egrave;tes pour modifier XP, statuts, groupes et &eacute;quipement.</p>
-        <div class="roster-summary" aria-label="RÃ©sumÃ© de bande">
-          <div><span>Bande</span><strong id="detail-warband">-</strong></div>
-          <div><span>Tr&eacute;sor</span><strong id="detail-money">500 PO</strong></div>
-          <div><span>Statut</span><strong id="detail-status">Brouillon</strong></div>
-        </div>
+        <p>&#128220; Choisis une bande existante ou cr&eacute;e une nouvelle &eacute;quipe Mordheim.</p>
       </section>
 
       <section class="section roster-detail-shell">
-        <article class="roster-card">
+        <article class="roster-card band-index-card">
           <div class="roster-card-head">
             <div>
-              <h2>Tableau rapide</h2>
-              <p id="detail-count">Aucune unit&eacute;.</p>
+              <h2>Créer ma bande</h2>
+              <p>Commence une nouvelle &eacute;quipe avec 500 CO, choisis une faction, ajoute tes membres et valide.</p>
             </div>
-            <div class="roster-actions">
-              <a class="button secondary" href="mordheim-bande.html">Ajouter des membres</a>
-              <button class="button primary" type="button" id="detail-sync">Sauvegarder en ligne</button>
-            </div>
+            <a class="button primary" href="mordheim-bande.html?new=1">&#128737; Créer une équipe</a>
           </div>
-          <div class="quick-table-wrap">
-            <table class="quick-table">
-              <thead>
-                <tr>
-                  <th>Nom</th>
-                  <th>R&ocirc;le</th>
-                  <th>Groupe</th>
-                  <th>XP</th>
-                  <th>Niv.</th>
-                  <th>Statut</th>
-                  <th>&Eacute;quipement</th>
-                </tr>
-              </thead>
-              <tbody id="quick-member-table"></tbody>
-            </table>
-          </div>
-          <p class="session-line" id="detail-sync-line">Sauvegarde locale active.</p>
         </article>
 
-        <article class="roster-card">
-          <h2>Fiches des unit&eacute;s</h2>
-          <div class="member-list" id="detail-member-list"></div>
+        <article class="roster-card band-index-card">
+          <h2>Mes bandes disponibles</h2>
+          <div id="band-index-list" class="saved-rosters"></div>
+        </article>
+
+        <article class="roster-card band-index-card">
+          <h2>Bandes des autres joueurs</h2>
+          <p>&#128064; Compare les bandes des autres joueurs, regarde leurs choix et inspire-toi pour am&eacute;liorer ta propre bande.</p>
+          <div id="public-band-list" class="saved-rosters"></div>
         </article>
       </section>
     </main>
-
-    <div class="equipment-modal" id="equipment-modal" hidden>
-      <div class="equipment-dialog" role="dialog" aria-modal="true" aria-labelledby="equipment-title">
-        <button class="auth-close" type="button" id="equipment-close" aria-label="Fermer">Ã—</button>
-        <h2 id="equipment-title">Acheter un &eacute;quipement</h2>
-        <p class="auth-copy" id="equipment-target">Choisis une unit&eacute;.</p>
-        <select id="detail-equipment-select"></select>
-        <button class="button primary" type="button" id="detail-buy-equipment">Acheter</button>
-      </div>
-    </div>
 
     <footer>
       <p>HeroCorp - hub de projets personnel.</p>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-config.js?v=20260716-2"></script>
-    <script src="script.js?v=20260716-2"></script>
-    <script src="roster.js"></script>
+    <script src="supabase-config.js?v=20260719-14"></script>
+    <script src="script.js?v=20260719-14"></script>
+    <script src="roster.js?v=20260719-14"></script>
   </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 

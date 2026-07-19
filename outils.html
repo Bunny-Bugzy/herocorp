@@ -4,18 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Outils - HeroCorp</title>
-    <link rel="stylesheet" href="styles.css?v=20260716-2" />
+    <link rel="stylesheet" href="styles.css?v=20260719-14" />
   </head>
-  <body class="">
+  <body>
     <header class="topbar">
       <a class="brand" href="index.html" aria-label="HeroCorp accueil">
-        <span class="brand-mark">HC</span>
+        <span class="brand-mark"><img src="herocorp-logo.png" alt="" /></span>
         <span>HeroCorp</span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
         <a href="index.html">Accueil</a>
-        <a href="outils.html">Outils</a>
+        <div class="nav-group"><a class="nav-parent" href="outils.html">Outils</a><div class="dropdown" aria-label="Sous-parties Outils"><a href="outils-des.html">Bo&icirc;te &agrave; d&eacute;s</a><a href="outils-noms.html">G&eacute;n&eacute;rateur de noms</a></div></div>
         <div class="nav-group">
           <a class="nav-parent" href="jeux-role.html">Jeux de r&ocirc;le</a>
           <div class="dropdown" aria-label="Sous-parties Jeux de r&ocirc;le">
@@ -29,9 +29,12 @@
         <div class="nav-group">
           <a class="nav-parent" href="mordheim.html">Mordheim</a>
           <div class="dropdown" aria-label="Sous-parties Mordheim">
-            <a href="mordheim-bande.html">Cr&eacute;er ma bande</a>
             <a href="mordheim-ma-bande.html">Ma bande</a>
+            <a href="mordheim-equipement.html">&Eacute;quipement</a>
             <a href="mordheim-hommes-lezards.html">Hommes-l&eacute;zards</a>
+            <a href="mordheim-bretonniens.html">Bretonniens</a>
+            <a href="mordheim-kermesse-chaos.html">Kermesse du Chaos</a>
+            <a href="mordheim-morts-vivants.html">Morts-vivants</a>
           </div>
         </div>
       </nav>
@@ -39,23 +42,89 @@
     <main>
       <section class="page-hero section">
         <h1>Outils</h1>
-        <p>Les petites applications utiles autour des campagnes et des sessions.</p>
+        <p>Des modules simples pour aider pendant les sessions : lancer des d&eacute;s, suivre l'initiative, pr&eacute;parer des notes et garder le rythme de jeu.</p>
       </section>
-      <section class="section band">
-        <div class="tiles">
-          <article class="tile feature-tile"><h2>Initiative Track</h2><p>Emplacement pr&eacute;vu pour l'application de suivi d'initiative.</p><a class="button primary" href="#">Bient&ocirc;t</a></article>
-          <article class="tile feature-tile"><h2>Notes rapides</h2><p>Zone future pour les aides de session, rappels de r&egrave;gles et listes de PNJ.</p><a class="button secondary" href="#">Pr&eacute;vu</a></article>
-        </div>
+      <section class="section tool-list">
+        <article class="tool-row">
+          <div class="tool-icon">&#127922;</div>
+          <div class="tool-body">
+            <h2>Bo&icirc;te &agrave; d&eacute;s</h2>
+            <p>Compose un pool en cliquant sur les d&eacute;s, ajoute un bonus ou malus, puis lance tout d'un coup. Id&eacute;al pour les tests rapides, les jets de d&eacute;g&acirc;ts, les tables al&eacute;atoires et les improvisations.</p>
+            <div class="tool-preview dice-mini-preview">
+              <span>D6</span><span>D20</span><span>D100</span>
+            </div>
+          </div>
+          <a class="button primary" href="outils-des.html">Utiliser l'outil</a>
+        </article>
+
+        <article class="tool-row">
+          <div class="tool-icon">&#128220;</div>
+          <div class="tool-body">
+            <h2>G&eacute;n&eacute;rateur de noms</h2>
+            <p>Cr&eacute;e des noms de personnages, h&eacute;ros, clans ou lieux avec des filtres par race, style, genre et longueur. Pratique pour improviser un PNJ ou pr&eacute;parer une campagne.</p>
+            <div class="tool-preview"><span>Elfe</span><span>Nain</span><span>Mort-vivant</span><span>Lieu</span></div>
+          </div>
+          <a class="button primary" href="outils-noms.html">Utiliser l'outil</a>
+        </article>
+
+        <article class="tool-row">
+          <div class="tool-icon">&#9876;</div>
+          <div class="tool-body">
+            <h2>Initiative Track</h2>
+            <p>Suivi d'ordre de tour pour combats de JDR : personnages, ennemis, &eacute;tats, retard d'action et passage rapide au prochain tour. Pr&eacute;vu pour les campagnes HeroCorp.</p>
+            <div class="tool-preview"><span>Tour 1</span><span>H&eacute;ros</span><span>PNJ</span></div>
+          </div>
+          <a class="button secondary" href="#">Bient&ocirc;t</a>
+        </article>
+
+        <article class="tool-row">
+          <div class="tool-icon">&#128221;</div>
+          <div class="tool-body">
+            <h2>Notes rapides</h2>
+            <p>Bloc de session pour garder les PNJ, indices, rappels de r&egrave;gles et id&eacute;es de sc&egrave;nes au m&ecirc;me endroit. L'objectif sera de pouvoir retrouver vite ce qui compte.</p>
+            <div class="tool-preview"><span>PNJ</span><span>Indices</span><span>R&egrave;gles</span></div>
+          </div>
+          <a class="button secondary" href="#">Pr&eacute;vu</a>
+        </article>
       </section>
     </main>
     <footer>
       <p>HeroCorp - hub de projets personnel.</p>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-config.js?v=20260716-2"></script>
-    <script src="script.js?v=20260716-2"></script>
+    <script src="supabase-config.js?v=20260719-14"></script>
+    <script src="script.js?v=20260719-14"></script>
   </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
